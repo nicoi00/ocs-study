@@ -1202,11 +1202,15 @@ function speakOne(text, cfg) {
 function controller() {
   return {
     stop: false, paused: false, jump: 0, again: false, nudge: false, hintReq: false,
+    talk: null, quiet: null,
     get broke() { return this.stop || this.jump || this.again; },
     check() { if (this.stop) throw STOP; if (this.jump || this.again) { try { TTS.cancel(); } catch {} throw SKIP; } },
     // Measured against the clock, not tick counts: a phone that throttles timers
     // (screen dimming, browser briefly backgrounded) must not stretch the gaps.
     async wait(ms) {
+      // Only the real recite gaps are worth opening the mic for, not the
+      // quarter-second beats between answer lines.
+      if (ms >= 1500 && this.quiet) this.quiet();
       let left = ms, t = Date.now();
       while (left > 0) {
         this.check();
@@ -1221,6 +1225,7 @@ function controller() {
       return "done";
     },
     async say(text, cfg) {
+      if (this.talk) this.talk();
       for (const part of chunks(text)) {
         this.check();
         while (this.paused && !this.broke) await sleep(120);
@@ -1350,11 +1355,22 @@ function voiceCommands(onCmd) {
       return;
     }
   };
-  const kick = () => { if (!dead) { try { rec.start(); } catch {} } };
-  rec.onend = () => { if (!dead) setTimeout(kick, 300); };
-  rec.onerror = e => { if (e.error === "not-allowed" || e.error === "service-not-allowed") dead = true; };
-  kick();
-  return { stop() { dead = true; try { rec.abort(); } catch {} } };
+  let want = false, running = false;
+  const go = () => {
+    if (!want || dead || running) return;
+    try { rec.start(); running = true; } catch {}
+  };
+  rec.onstart = () => { running = true; };
+  rec.onend = () => { running = false; if (want && !dead) setTimeout(go, 250); };
+  rec.onerror = e => {
+    running = false;
+    if (e.error === "not-allowed" || e.error === "service-not-allowed") dead = true;
+  };
+  return {
+    listen() { want = true; go(); },
+    hush() { want = false; try { rec.abort(); } catch {} running = false; },
+    stop() { dead = true; want = false; try { rec.abort(); } catch {} }
+  };
 }
 
 function driveSets() {
@@ -1453,21 +1469,17 @@ function drive() {
       : "This phone never started speaking (voices found: " + VOICES.length + "). Check the silent switch and media volume, then try again.";
   };
 
-  $("#dgo").onclick = async () => {
+  $("#dgo").onclick = () => {
     const cfg = { ...read() };
     const ids = sets.find(s => s[0] === cfg.set)[2];
     if (!ids.length) { alert("Nothing in that set yet. Learn a few items first, or pick All Required Knowledge."); return; }
     // Unlock speech and audio in the tap, before anything that can await --
     // the mic prompt below ends the gesture, and after that iOS goes silent.
+    // No TTS.cancel() here: on iOS a cancel before the first utterance can
+    // wedge the synthesizer silent for the rest of the page's life.
     ttsLive = false;
-    try { TTS.cancel(); } catch {}
     speakOne("Stand by.", cfg);
     keepStart(cfg.carbtn);
-    if (cfg.voice && SR) {
-      $("#dgo").textContent = "Checking the mic…";
-      if (await askMic() !== "ok") cfg.voice = false;   // run anyway, buttons only
-      $("#dgo").textContent = "Start drilling";
-    }
     driveRun(ids, cfg);
   };
 }
@@ -1573,16 +1585,24 @@ function driveRun(ids, cfg) {
     : "Voice commands off — use the buttons or your steering wheel.";
   $("#dsay").textContent = voiceHelp;
   let VC = null;
-  if (cfg.voice) VC = voiceCommands(k => act[k] && act[k]());
+  if (cfg.voice) {
+    VC = voiceCommands(k => act[k] && act[k]());
+    if (VC) { c.talk = () => VC && VC.hush(); c.quiet = () => VC && VC.listen(); }
+  }
 
   (async () => {
     if ("mediaSession" in navigator) navigator.mediaSession.playbackState = "playing";
     await sleep(250);
     setTimeout(() => {
+      if (ttsLive) return;
+      // Nothing has been spoken. The likeliest reason is the mic holding the
+      // audio session, so give it up rather than drill in silence.
+      if (VC) { VC.stop(); VC = null; c.talk = null; c.quiet = null; }
       const el = $("#ds");
-      if (ttsLive || !el) return;
-      el.innerHTML = 'No sound yet. Check the media volume and, on an iPhone, the silent switch. Then Stop and tap "Test the sound" — if the test talks but this does not, tell me.';
-    }, 4500);
+      if (el) el.textContent = "No sound, so voice commands are off for this run. Use the buttons.";
+      const sy = $("#dsay");
+      if (sy) sy.textContent = "If it still won't talk, check the volume and the iPhone silent switch.";
+    }, 3500);
     try { await c.say(`${deck.length} calls. Recite out loud. Eyes on the road.`, cfg); await c.wait(600); } catch {}
 
     while (!c.stop) {
