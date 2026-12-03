@@ -1181,7 +1181,7 @@ function chunks(text, max = 170) {
   return out;
 }
 
-let lastTtsAt = 0;
+let lastTtsAt = 0, ttsLive = false;
 function speakOne(text, cfg) {
   return new Promise(res => {
     if (!TTS) return res();
@@ -1190,6 +1190,7 @@ function speakOne(text, cfg) {
     const v = VOICES.find(x => x.name === cfg.voiceName); if (v) u.voice = v;
     let done = false;
     const fin = () => { if (!done) { done = true; lastTtsAt = Date.now(); res(); } };
+    u.onstart = () => { ttsLive = true; };
     u.onend = fin; u.onerror = fin;
     // onend is unreliable on some engines; never let the drill hang on it.
     setTimeout(fin, 3000 + (text.split(/\s+/).length / (2.4 * cfg.rate)) * 1000);
@@ -1256,14 +1257,21 @@ async function keepAlive(on) {
     KEEP.ctx = null;
     return;
   }
-  try { KEEP.ctx = new (window.AudioContext || window.webkitAudioContext)(); await KEEP.ctx.resume(); } catch {}
+  keepStart();
+}
+// Must run inside the tap: no await before the play() or the speak().
+function keepStart() {
+  try {
+    KEEP.ctx = new (window.AudioContext || window.webkitAudioContext)();
+    KEEP.ctx.resume();
+  } catch {}
   try {
     const el = KEEP.el = new Audio(toneWav());
     el.loop = true; el.volume = 0.02; el.style.display = "none";
     el.setAttribute("aria-hidden", "true"); document.body.appendChild(el);
-    await el.play();
+    const pr = el.play(); pr && pr.catch && pr.catch(() => {});
   } catch {}
-  await screenLock();
+  screenLock();
 }
 function releaseMedia() {
   if (!("mediaSession" in navigator)) return;
@@ -1447,6 +1455,12 @@ function drive() {
     const cfg = { ...read() };
     const ids = sets.find(s => s[0] === cfg.set)[2];
     if (!ids.length) { alert("Nothing in that set yet. Learn a few items first, or pick All Required Knowledge."); return; }
+    // Unlock speech and audio in the tap, before anything that can await --
+    // the mic prompt below ends the gesture, and after that iOS goes silent.
+    ttsLive = false;
+    try { TTS.cancel(); } catch {}
+    speakOne("Stand by.", cfg);
+    keepStart();
     if (cfg.voice && SR) {
       $("#dgo").textContent = "Checking the mic…";
       if (await askMic() !== "ok") cfg.voice = false;   // run anyway, buttons only
@@ -1560,9 +1574,13 @@ function driveRun(ids, cfg) {
   if (cfg.voice) VC = voiceCommands(k => act[k] && act[k]());
 
   (async () => {
-    await keepAlive(true);
     if ("mediaSession" in navigator) navigator.mediaSession.playbackState = "playing";
     await sleep(250);
+    setTimeout(() => {
+      const el = $("#ds");
+      if (ttsLive || !el) return;
+      el.innerHTML = 'No sound yet. Turn the media volume up, and on an iPhone flip the side switch off silent. Then Stop and tap "Test the sound".';
+    }, 4500);
     try { await c.say(`${deck.length} calls. Recite out loud. Eyes on the road.`, cfg); await c.wait(600); } catch {}
 
     while (!c.stop) {
