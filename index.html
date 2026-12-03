@@ -103,6 +103,24 @@ textarea{width:100%;min-height:160px;background:var(--panel2);color:var(--text);
 .opt.no{border-color:var(--bad);background:var(--bad-bg)}
 .kbd{font-size:12px;color:var(--muted)}
 @media (max-width:640px){header{flex-wrap:wrap}nav{margin-left:0;width:100%}nav button{flex:1;padding:6px 2px;font-size:13px}.flash{font-size:18px}.call{font-size:21px}}
+
+/* Drive: big, low-glance targets. Nothing here should need a careful tap. */
+.dz{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.dz label{min-width:112px;color:var(--muted);font-size:14px}
+.dz select{flex:1;min-width:180px;padding:10px;font:inherit;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px}
+.dtips{margin:8px 0 0;padding-left:20px;color:var(--muted);font-size:14px;line-height:1.55}
+.dtips li{margin-bottom:5px}
+.dnow{background:var(--panel);border:2px solid var(--accent);border-radius:10px;padding:28px 18px;text-align:center;margin-bottom:12px}
+.dcount{color:var(--muted);font-size:15px;letter-spacing:.08em;text-transform:uppercase}
+.dtitle{font-size:30px;font-weight:800;line-height:1.2;margin:10px 0 8px}
+.dstate{font-size:14px}
+.dctl{display:flex;flex-direction:column;gap:10px}
+.dbtn{background:var(--accent);color:var(--accent-ink);border:0;border-radius:10px;padding:22px;font:inherit;font-size:19px;font-weight:700;cursor:pointer;width:100%}
+.dbtn.ghost{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+.drow{display:flex;gap:10px}
+.drow .dbtn{padding:16px 8px;font-size:16px}
+.dsay{text-align:center;font-size:14px;margin:6px 0 0;min-height:20px}
+@media (max-width:520px){.dtitle{font-size:26px}}
 </style>
 </head>
 <body>
@@ -115,6 +133,7 @@ textarea{width:100%;min-height:160px;background:var(--panel2);color:var(--text);
     <button data-v="cards">Cards</button>
     <button data-v="order">Order</button>
     <button data-v="drill">Drill</button>
+    <button data-v="drive">Drive</button>
   </nav>
 </header>
 <main id="app"></main>
@@ -500,7 +519,9 @@ const today = () => isoDay();
 const KEY = "ocs-sop-study-v1";
 let S;
 try { S = JSON.parse(localStorage.getItem(KEY)) || {}; } catch { S = {}; }
-const fresh = () => { S.box ??= {}; S.rec ??= {}; S.seq ??= {}; S.drillBest ??= 0; S.last ??= {}; S.board ??= {}; };
+const fresh = () => { S.box ??= {}; S.rec ??= {}; S.seq ??= {}; S.drillBest ??= 0; S.last ??= {}; S.board ??= {};
+  S.drive ??= {}; S.drive.mode ??= "board"; S.drive.pace ??= "normal";
+  S.drive.set ??= "started"; S.drive.rate ??= 1; S.drive.loop ??= true; S.drive.voiceName ??= ""; S.drive.voice ??= true; };
 fresh();
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
 
@@ -536,7 +557,7 @@ let cleanup = null;
 function go(v, ...args) {
   if (cleanup) { cleanup(); cleanup = null; }
   document.querySelectorAll("#nav button").forEach(b => b.classList.toggle("on", b.dataset.v === v));
-  ({ plan, recite, board, cards, order, drill })[v](...args);
+  ({ plan, recite, board, cards, order, drill, drive })[v](...args);
   window.scrollTo(0, 0);
 }
 $("#nav").onclick = e => { if (e.target.dataset.v) go(e.target.dataset.v); };
@@ -761,8 +782,8 @@ function recite(id = PLAN[0].ids[0], level, upto = 1) {
 // ---------- BOARD (mock board, out loud) ----------
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 const ROMAN = ["I", "II", "III", "IV", "V", "VI"];
-function makeCall(id) {
-  const it = item(id), part = Math.random() < .5;
+function makeCall(id, whole) {
+  const it = item(id), part = !whole && Math.random() < .5;
   if (it.id === "go" && part) { const k = Math.floor(Math.random() * 3); return { id, text: `General Order number ${k + 1}.`, lines: [it.lines[k]] }; }
   if (it.id === "coc" && part) { const k = Math.floor(Math.random() * 6); return { id, text: `Article ${ROMAN[k]} of the Code of Conduct.`, lines: [it.lines[k]] }; }
   if (it.id === "opordx" && part) { const k = Math.floor(Math.random() * 5); return { id, text: `Paragraph ${k + 1} of the OPORD, with its subparagraphs.`, lines: [it.lines[k]] }; }
@@ -1119,6 +1140,477 @@ function run(reqOnly) {
   cleanup = () => { over = true; clearInterval(tick); document.removeEventListener("keydown", key); };
   show();
 }
+
+// ---------- DRIVE (hands-free audio drill) ----------
+// Everything here is audio-only: the board calls an item, leaves you silence to
+// recite into, then reads the answer back. Set up parked, then don't look at it.
+const TTS = window.speechSynthesis;
+const STOP = { stop: true }, SKIP = { skip: true };
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+let VOICES = [];
+const loadVoices = () => { try { VOICES = (TTS.getVoices() || []).filter(v => /^en/i.test(v.lang)); } catch {} };
+if (TTS) { loadVoices(); TTS.onvoiceschanged = loadVoices; }
+
+// Acronyms the synthesizer mangles. Everything else it spells out correctly.
+const SAY_AS = [
+  [/\bMETT-TC\b/g, "M E T T, T C"], [/\bOAKOC\b/g, "O A K O C"], [/\bOACOK\b/g, "O A C O K"],
+  [/\bPMESII-PT\b/g, "P M E S I I, P T"], [/\bMEDEVAC\b/gi, "MED evac"], [/\bOPORD\b/g, "OP ORD"],
+  [/\bWARNO\b/g, "WARN O"], [/\bFRAGO\b/g, "FRAG O"], [/\bAPFT\b/g, "A P F T"], [/\bNGB\b/g, "N G B"]
+];
+const ROMANS = { I: "one", II: "two", III: "three", IV: "four", V: "five", VI: "six" };
+// Make a stored line read naturally out loud.
+function spoken(line, it) {
+  let s = String(line);
+  if (it && it.id === "coc") s = s.replace(/^(I|II|III|IV|V|VI)\.\s*/, (m, r) => `Article ${ROMANS[r]}. `);
+  if (it && it.id === "go") s = s.replace(/^(\d)\.\s*/, (m, d) => `General Order ${d}. `);
+  SAY_AS.forEach(([re, to]) => s = s.replace(re, to));
+  return s;
+}
+
+// Long utterances get truncated by some engines; feed them in clauses.
+function chunks(text, max = 170) {
+  const out = []; let s = String(text).trim();
+  while (s.length > max) {
+    let cut = Math.max(s.lastIndexOf(", ", max), s.lastIndexOf("; ", max), s.lastIndexOf(". ", max));
+    if (cut < max * 0.4) cut = s.lastIndexOf(" ", max);
+    if (cut < 1) cut = max;
+    out.push(s.slice(0, cut + 1).trim()); s = s.slice(cut + 1).trim();
+  }
+  if (s) out.push(s);
+  return out;
+}
+
+let lastTtsAt = 0;
+function speakOne(text, cfg) {
+  return new Promise(res => {
+    if (!TTS) return res();
+    const u = new SpeechSynthesisUtterance(text);
+    u.rate = cfg.rate; u.pitch = 1;
+    const v = VOICES.find(x => x.name === cfg.voiceName); if (v) u.voice = v;
+    let done = false;
+    const fin = () => { if (!done) { done = true; lastTtsAt = Date.now(); res(); } };
+    u.onend = fin; u.onerror = fin;
+    // onend is unreliable on some engines; never let the drill hang on it.
+    setTimeout(fin, 3000 + (text.split(/\s+/).length / (2.4 * cfg.rate)) * 1000);
+    TTS.speak(u);
+  });
+}
+
+// ---- the controller: pause / skip / back / stop, all interruptible ----
+function controller() {
+  return {
+    stop: false, paused: false, jump: 0, again: false, nudge: false, hintReq: false,
+    get broke() { return this.stop || this.jump || this.again; },
+    check() { if (this.stop) throw STOP; if (this.jump || this.again) { try { TTS.cancel(); } catch {} throw SKIP; } },
+    // Measured against the clock, not tick counts: a phone that throttles timers
+    // (screen dimming, browser briefly backgrounded) must not stretch the gaps.
+    async wait(ms) {
+      let left = ms, t = Date.now();
+      while (left > 0) {
+        this.check();
+        if (this.nudge) { this.nudge = false; return "nudge"; }
+        if (this.hintReq) { this.hintReq = false; return "hint"; }
+        await sleep(Math.min(120, left));
+        const now = Date.now();
+        if (!this.paused) left -= now - t;
+        t = now;
+      }
+      this.check();
+      return "done";
+    },
+    async say(text, cfg) {
+      for (const part of chunks(text)) {
+        this.check();
+        while (this.paused && !this.broke) await sleep(120);
+        this.check();
+        await speakOne(part, cfg);
+      }
+    }
+  };
+}
+
+// ---- keeping the audio alive in the car ----
+const KEEP = { el: null, lock: null, ctx: null };
+// A near-silent looping tone. Its only job is to own the media session so the
+// car's steering-wheel and lock-screen buttons reach this page.
+function toneWav(secs = 2, amp = 0.0009, freq = 70, rate = 8000) {
+  const n = secs * rate, len = 44 + n * 2, b = new ArrayBuffer(len), d = new DataView(b);
+  const str = (o, s) => { for (let i = 0; i < s.length; i++) d.setUint8(o + i, s.charCodeAt(i)); };
+  str(0, "RIFF"); d.setUint32(4, len - 8, true); str(8, "WAVEfmt ");
+  d.setUint32(16, 16, true); d.setUint16(20, 1, true); d.setUint16(22, 1, true);
+  d.setUint32(24, rate, true); d.setUint32(28, rate * 2, true); d.setUint16(32, 2, true); d.setUint16(34, 16, true);
+  str(36, "data"); d.setUint32(40, n * 2, true);
+  for (let i = 0; i < n; i++) d.setInt16(44 + i * 2, Math.round(Math.sin(2 * Math.PI * freq * i / rate) * amp * 32767), true);
+  let s = ""; const u8 = new Uint8Array(b);
+  for (let i = 0; i < u8.length; i += 4096) s += String.fromCharCode.apply(null, u8.subarray(i, i + 4096));
+  return "data:audio/wav;base64," + btoa(s);
+}
+async function keepAlive(on) {
+  if (!on) {
+    try { KEEP.el && KEEP.el.pause(); KEEP.el && KEEP.el.remove(); } catch {}
+    KEEP.el = null;
+    try { KEEP.lock && KEEP.lock.release(); } catch {}
+    KEEP.lock = null;
+    try { KEEP.ctx && KEEP.ctx.close(); } catch {}
+    KEEP.ctx = null;
+    return;
+  }
+  try { KEEP.ctx = new (window.AudioContext || window.webkitAudioContext)(); await KEEP.ctx.resume(); } catch {}
+  try {
+    const el = KEEP.el = new Audio(toneWav());
+    el.loop = true; el.volume = 0.02; el.style.display = "none";
+    el.setAttribute("aria-hidden", "true"); document.body.appendChild(el);
+    await el.play();
+  } catch {}
+  await screenLock();
+}
+function releaseMedia() {
+  if (!("mediaSession" in navigator)) return;
+  ["play", "pause", "nexttrack", "previoustrack", "seekforward", "seekbackward", "stop"]
+    .forEach(k => { try { navigator.mediaSession.setActionHandler(k, null); } catch {} });
+  try { navigator.mediaSession.metadata = null; } catch {}
+  navigator.mediaSession.playbackState = "none";
+}
+async function screenLock() {
+  try { if ("wakeLock" in navigator && !KEEP.lock) KEEP.lock = await navigator.wakeLock.request("screen"); } catch {}
+}
+// The OS drops the lock whenever the tab hides; take it back.
+document.addEventListener("visibilitychange", () => { if (!document.hidden && KEEP.el) screenLock(); });
+
+// ---- pacing: how long a gap to leave you to recite ----
+const PACE = { quick: 0.8, normal: 1, slow: 1.35 };
+function gapFor(text, cfg) {
+  const w = String(text).split(/\s+/).filter(Boolean).length;
+  return Math.round((1300 + (w / 2.3) * 1000) * PACE[cfg.pace]);
+}
+
+// A hint, not the answer: the opening words of each line, then more, then all of it.
+function hintFor(call, it, lvl, lineIdx) {
+  const src = lineIdx == null ? call.lines : [call.lines[lineIdx]];
+  if (lvl >= 3) return "Full answer. " + src.map(l => spoken(l, it)).join(" ");
+  const n = it.kind === "list" ? (lvl === 1 ? 1 : 2) : (lvl === 1 ? 3 : 6);
+  const bits = src.map(l => {
+    const body = stripNum(String(l)).split(/\s+/).filter(Boolean).slice(0, n).join(" ");
+    return spoken((prefix(String(l)) || "") + body, it);
+  });
+  return (lvl === 1 ? "Hint. " : "More. ") + bits.join(", ") + ".";
+}
+
+// The silence you recite into. "Hint" breaks in and gives you the opening words
+// without losing your place; "check" cuts it short when you've finished early.
+async function reciteGap(c, call, it, cfg, ms, lineIdx) {
+  let left = ms, lvl = 0;
+  while (left > 0) {
+    const t0 = Date.now();
+    const why = await c.wait(left);
+    left -= Date.now() - t0;
+    if (why !== "hint") return;
+    lvl++;
+    await c.say(hintFor(call, it, lvl, lineIdx), cfg);
+    if (lvl >= 3) return;
+    left = Math.max(left, 4000);
+  }
+}
+
+// ---- voice commands ----
+// Said out loud so nothing needs a hand. Short phrases only: a recitation runs
+// long, so the length test is what stops the app hearing its own voice — or your
+// creed — as an order.
+const CMDS = [
+  [["hint", "cue", "clue", "help"], "hint"],
+  [["skip", "next"], "next"],
+  [["again", "repeat", "rewind"], "again"],
+  [["answer", "check"], "answer"],
+  [["pause", "hold"], "pause"],
+  [["resume", "unpause"], "resume"],
+  [["stop", "exit"], "stop"]
+];
+function voiceCommands(onCmd) {
+  if (!SR) return null;
+  let rec;
+  try { rec = new SR(); } catch { return null; }
+  let dead = false, lastCmd = "", lastAt = 0;
+  rec.continuous = true; rec.interimResults = true; rec.lang = "en-US";
+  rec.onresult = e => {
+    // The car's speakers feed into the mic, so ignore anything heard while the
+    // app itself is talking, plus a beat after it stops.
+    if (TTS.speaking || TTS.pending || Date.now() - lastTtsAt < 700) return;
+    for (let i = e.resultIndex; i < e.results.length; i++) {
+      const said = String(e.results[i][0].transcript || "").toLowerCase()
+        .replace(/[^a-z' ]+/g, " ").split(" ").filter(Boolean);
+      if (!said.length || said.length > 4) continue;
+      const hit = CMDS.find(([list]) => list.some(w => said.includes(w)));
+      if (!hit) continue;
+      const now = Date.now();
+      if (hit[1] === lastCmd && now - lastAt < 2500) continue;
+      lastCmd = hit[1]; lastAt = now;
+      onCmd(hit[1]);
+      return;
+    }
+  };
+  const kick = () => { if (!dead) { try { rec.start(); } catch {} } };
+  rec.onend = () => { if (!dead) setTimeout(kick, 300); };
+  rec.onerror = e => { if (e.error === "not-allowed" || e.error === "service-not-allowed") dead = true; };
+  kick();
+  return { stop() { dead = true; try { rec.abort(); } catch {} } };
+}
+
+function driveSets() {
+  const dayN = S.planStart ? Math.min(PLAN.length, Math.max(1, daysBetween(S.planStart, today()) + 1)) : 1;
+  const todayIds = [...new Set(PLAN.slice(0, dayN).flatMap(d => d.ids))];
+  const started = ITEMS.filter(it => S.last[it.id] || S.rec[it.id] || S.board[it.id]).map(it => it.id);
+  return [
+    ["today", `Everything through day ${dayN} (${todayIds.length})`, todayIds],
+    ["started", `Everything I've started (${started.length})`, started],
+    ["weak", "Only items not yet board-ready", ITEMS.filter(it => status(it.id) !== "solid").map(it => it.id)],
+    ["all", `All Required Knowledge (${ITEMS.length})`, ITEMS.map(it => it.id)],
+    ["recitals", "Recitals only", ITEMS.filter(it => it.kind === "recital").map(it => it.id)]
+  ];
+}
+
+function drive() {
+  if (!TTS) {
+    app.innerHTML = `<h2>Drive to drill</h2><div class="card"><p style="margin:0">This browser can't speak out loud, so there's nothing to listen to. Open the app in <b>Chrome</b> or <b>Safari</b> on your phone.</p></div>`;
+    return;
+  }
+  const d = S.drive;
+  const sets = driveSets();
+  // On a fresh install "started" is empty; open on something you can actually run.
+  if (!(sets.find(s => s[0] === d.set) || [])[2]?.length) d.set = ((sets.find(s => s[2].length) || sets[0]))[0];
+  const voiceOpts = VOICES.length
+    ? VOICES.map(v => `<option value="${esc(v.name)}" ${v.name === d.voiceName ? "selected" : ""}>${esc(v.name)}</option>`).join("")
+    : `<option value="">Default voice</option>`;
+  app.innerHTML = `
+    <h2>Drive to drill</h2>
+    <p class="sub">Hands-free. The board calls an item, leaves you silence to recite into, then reads it back so you can check yourself.</p>
+
+    <div class="card req">
+      <div class="dz"><label>Set</label>
+        <select id="dset">${sets.map(([k, l]) => `<option value="${k}" ${k === d.set ? "selected" : ""}>${esc(l)}</option>`).join("")}</select></div>
+      <div class="dz"><label>Mode</label>
+        <select id="dmode">
+          <option value="board" ${d.mode === "board" ? "selected" : ""}>Board — call, silence, then the answer</option>
+          <option value="echo" ${d.mode === "echo" ? "selected" : ""}>Echo — line, silence, you repeat it</option>
+          <option value="listen" ${d.mode === "listen" ? "selected" : ""}>Listen — straight read-through</option>
+        </select></div>
+      <div class="dz"><label>Pause to recite</label>
+        <select id="dpace">
+          <option value="quick" ${d.pace === "quick" ? "selected" : ""}>Quick</option>
+          <option value="normal" ${d.pace === "normal" ? "selected" : ""}>Normal</option>
+          <option value="slow" ${d.pace === "slow" ? "selected" : ""}>Generous</option>
+        </select></div>
+      <div class="dz"><label>Voice</label><select id="dvoice">${voiceOpts}</select></div>
+      <div class="dz"><label>Speed</label>
+        <select id="drate">${[0.8, 0.9, 1, 1.1, 1.25].map(r => `<option value="${r}" ${r === d.rate ? "selected" : ""}>${r === 1 ? "Normal" : r + "×"}</option>`).join("")}</select></div>
+      <div class="dz"><label>Voice commands</label>
+        <select id="dvc" ${SR ? "" : "disabled"}>
+          <option value="1" ${d.voice && SR ? "selected" : ""}>On — say "hint", "skip", "check"</option>
+          <option value="0" ${d.voice && SR ? "" : "selected"}>Off — buttons only</option>
+        </select></div>
+      <div class="dz"><label>Loop</label>
+        <select id="dloop"><option value="1" ${d.loop ? "selected" : ""}>Keep going until I stop</option><option value="0" ${d.loop ? "" : "selected"}>One pass, then done</option></select></div>
+      <div class="row" style="margin-top:14px">
+        <button class="btn" id="dgo">Start drilling</button>
+        <button class="btn ghost" id="dtest">Test the sound</button>
+      </div>
+      <p class="muted" id="dtestmsg" style="font-size:13px;margin:10px 0 0">Play the test first and make sure it comes through the car, not the phone.</p>
+    </div>
+
+    <div class="card">
+      <b>Before you pull out</b>
+      <ul class="dtips">
+        <li>Plug in or pair the phone, set the volume, and run the sound test.</li>
+        <li>Keep the phone plugged in — the screen has to stay on, which is what Start does.</li>
+        <li>Once it's running it's audio only. <b>Say "hint" if you blank, or "skip", "repeat", "check", "pause", "stop".</b> A hint gives you the opening words, then more, then the whole thing.</li>
+        <li>Skip, repeat and pause also work from your steering-wheel and lock-screen buttons.</li>
+        <li>Don't read or tap the screen while you're moving. Change anything parked.</li>
+      </ul>
+    </div>`;
+
+  const read = () => {
+    d.set = $("#dset").value; d.mode = $("#dmode").value; d.pace = $("#dpace").value;
+    d.voiceName = $("#dvoice").value; d.rate = +$("#drate").value; d.loop = $("#dloop").value === "1";
+    d.voice = SR ? $("#dvc").value === "1" : false;
+    save(); return d;
+  };
+  ["#dset", "#dmode", "#dpace", "#dvoice", "#drate", "#dloop", "#dvc"].forEach(s => $(s).onchange = read);
+
+  $("#dtest").onclick = async () => {
+    const cfg = read();
+    $("#dtestmsg").textContent = "Playing…";
+    await speakOne("Sound check. The board will call an item, then leave you silence to recite into.", cfg);
+    $("#dtestmsg").textContent = "Heard that through the car? You're set. If it came out of the phone, fix the pairing first.";
+  };
+
+  $("#dgo").onclick = async () => {
+    const cfg = { ...read() };
+    const ids = sets.find(s => s[0] === cfg.set)[2];
+    if (!ids.length) { alert("Nothing in that set yet. Learn a few items first, or pick All Required Knowledge."); return; }
+    if (cfg.voice && SR) {
+      $("#dgo").textContent = "Checking the mic…";
+      if (await askMic() !== "ok") cfg.voice = false;   // run anyway, buttons only
+      $("#dgo").textContent = "Start drilling";
+    }
+    driveRun(ids, cfg);
+  };
+}
+
+function driveRun(ids, cfg) {
+  const whole = cfg.mode !== "board";
+  const build = () => shuffle(ids).map(id => makeCall(id, whole));
+  let deck = build(), i = 0, spoken_n = 0;
+  const c = controller();
+
+  app.innerHTML = `
+    <div class="dnow">
+      <div class="dcount" id="dc">1 of ${deck.length}</div>
+      <div class="dtitle" id="dt">Starting…</div>
+      <div class="dstate muted" id="ds">Screen stays on. Audio only from here.</div>
+    </div>
+    <div class="dctl">
+      <button class="dbtn" id="dhint">Hint</button>
+      <button class="dbtn" id="dnext">Skip</button>
+      <div class="drow">
+        <button class="dbtn ghost" id="dagain">Repeat</button>
+        <button class="dbtn ghost" id="dpause">Pause</button>
+        <button class="dbtn ghost" id="dstop">Stop</button>
+      </div>
+      <p class="muted dsay" id="dsay"></p>
+    </div>`;
+
+  const setPaused = p => {
+    c.paused = p;
+    try { p ? TTS.pause() : TTS.resume(); } catch {}
+    $("#dpause") && ($("#dpause").textContent = p ? "Resume" : "Pause");
+    $("#ds") && ($("#ds").textContent = p ? "Paused." : "Audio only from here.");
+    if ("mediaSession" in navigator) navigator.mediaSession.playbackState = p ? "paused" : "playing";
+  };
+  let flashT = null;
+  const flash = msg => {
+    const el = $("#dsay"); if (!el) return;
+    el.textContent = msg; clearTimeout(flashT);
+    flashT = setTimeout(() => { const e2 = $("#dsay"); if (e2) e2.textContent = voiceHelp; }, 2200);
+  };
+  const act = {
+    hint: () => { c.hintReq = true; flash("Hint."); },
+    next: () => { c.jump = 1; flash("Skipping."); },
+    again: () => { c.again = true; flash("Again."); },
+    answer: () => { c.nudge = true; flash("Checking."); },
+    pause: () => { setPaused(true); flash("Paused."); },
+    resume: () => { setPaused(false); flash("Going."); },
+    stop: () => { c.stop = true; flash("Stopping."); }
+  };
+  $("#dhint").onclick = act.hint;
+  $("#dnext").onclick = act.next;
+  $("#dagain").onclick = act.again;
+  $("#dpause").onclick = () => (c.paused ? act.resume() : act.pause());
+  $("#dstop").onclick = act.stop;
+
+  if ("mediaSession" in navigator) {
+    const ms = navigator.mediaSession, h = {
+      play: act.resume, pause: act.pause,
+      nexttrack: act.next, previoustrack: act.again,
+      seekforward: act.answer, seekbackward: act.hint,
+      stop: act.stop
+    };
+    for (const k in h) { try { ms.setActionHandler(k, h[k]); } catch {} }
+  }
+
+  const ui = (idx, call) => {
+    const it = item(call.id);
+    $("#dc") && ($("#dc").textContent = `${idx + 1} of ${deck.length}`);
+    $("#dt") && ($("#dt").textContent = it.title);
+    // the car's display reads this
+    if ("mediaSession" in navigator && window.MediaMetadata) {
+      try { navigator.mediaSession.metadata = new MediaMetadata({ title: it.title, artist: `${idx + 1} of ${deck.length} · ${it.ref}`, album: "OCS Required Knowledge" }); } catch {}
+    }
+  };
+
+  async function sayCall(call, idx) {
+    const it = item(call.id);
+    const lines = call.lines.map(l => spoken(l, it));
+    await c.say(`Number ${idx + 1}.`, cfg);
+    await c.wait(350);
+    if (cfg.mode === "listen") {
+      await c.say(call.text, cfg); await c.wait(500);
+      for (const l of lines) { await c.say(l, cfg); await c.wait(320); }
+    } else if (cfg.mode === "echo") {
+      await c.say(call.text + " Repeat each line after me.", cfg); await c.wait(450);
+      for (let k = 0; k < lines.length; k++) {
+        await c.say(lines[k], cfg);
+        await reciteGap(c, call, it, cfg, gapFor(lines[k], cfg), k);
+      }
+      touch(call.id);
+    } else {
+      await c.say(call.text, cfg);
+      await reciteGap(c, call, it, cfg, gapFor(call.lines.join(" "), cfg));
+      await c.say("Check yourself.", cfg); await c.wait(300);
+      for (const l of lines) { await c.say(l, cfg); await c.wait(300); }
+      touch(call.id);
+    }
+    await c.wait(900);
+  }
+
+  const voiceHelp = cfg.voice && SR
+    ? 'Say "hint", "skip", "repeat", "check", "pause" or "stop".'
+    : "Voice commands off — use the buttons or your steering wheel.";
+  $("#dsay").textContent = voiceHelp;
+  let VC = null;
+  if (cfg.voice) VC = voiceCommands(k => act[k] && act[k]());
+
+  (async () => {
+    await keepAlive(true);
+    if ("mediaSession" in navigator) navigator.mediaSession.playbackState = "playing";
+    await sleep(250);
+    try { await c.say(`${deck.length} calls. Recite out loud. Eyes on the road.`, cfg); await c.wait(600); } catch {}
+
+    while (!c.stop) {
+      const call = deck[i]; ui(i, call);
+      let advance = 1, done = false;
+      try { await sayCall(call, i); done = true; }
+      catch (e) {
+        if (e === STOP) break;
+        if (c.again) { c.again = false; advance = 0; }
+        else { advance = c.jump || 1; c.jump = 0; }
+        try { TTS.cancel(); } catch {}
+        await sleep(200);
+      }
+      if (c.stop) break;
+      if (done) spoken_n++;
+      i += advance;
+      if (i < 0) i = 0;
+      if (i >= deck.length) {
+        if (!cfg.loop) break;
+        deck = build(); i = 0;
+        try { await c.say("That's the set. Going again.", cfg); await c.wait(500); } catch (e) { if (e === STOP) break; }
+      }
+    }
+    try { TTS.cancel(); } catch {}
+    VC && VC.stop();
+    await keepAlive(false); releaseMedia();
+    S.drive.runs = (S.drive.runs || 0) + 1; S.drive.calls = (S.drive.calls || 0) + spoken_n; save();
+    if (!document.querySelector(".dnow")) return;
+    app.innerHTML = `
+      <h2>Done driving</h2>
+      <div class="card req" style="text-align:center">
+        <div class="score">${spoken_n}</div>
+        <div class="muted">calls drilled${cfg.mode === "listen" ? " (listen mode — nothing marked)" : ", logged against those items"}</div><br>
+        <button class="btn" id="dback">Set up another run</button>
+      </div>
+      <div class="card"><p class="muted" style="margin:0;font-size:14px">Anything you blanked on, run through <b>Learn</b> when you're parked — driving is review, not where you memorize something new.</p></div>`;
+    $("#dback").onclick = () => go("drive");
+  })();
+
+  cleanup = () => {
+    c.stop = true;
+    try { TTS.cancel(); } catch {}
+    VC && VC.stop();
+    clearTimeout(flashT);
+    keepAlive(false); releaseMedia();
+  };
+}
+
 
 go("plan");
 })();
