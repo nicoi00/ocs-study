@@ -1,0 +1,2061 @@
+{
+ "id": "ocs",
+ "title": "ARNG OCS Board Prep",
+ "short": "OCS",
+ "branch": "Army National Guard",
+ "kind": "Commissioning course",
+ "reqLabel": "Appendix B · Required Knowledge",
+ "reqTag": "★ Required Knowledge",
+ "authority": "OCSOP, 1 OCT 2024 — 2nd BN (OCS), 200th RGT (LDR)",
+ "blurb": "Memorize the Appendix B Required Knowledge for the OCS board: creeds, definitions, ordered lists and the mock board.",
+ "note": "Built for the 2nd BN (OCS), 200th RGT SOP. Other schools: check your own Alma Mater and local items.",
+ "planDays": 9,
+ "recitals": [
+  {
+   "id": "go",
+   "title": "General Orders",
+   "ref": "B-2",
+   "lines": [
+    "1. I will guard everything within the limits of my post and quit my post only when properly relieved.",
+    "2. I will obey my special orders and perform all my duties in a military manner.",
+    "3. I will report violations of my special orders, emergencies and anything not covered in my instructions to the Commander of the Relief."
+   ],
+   "prompt": "General Order number {n}.",
+   "partial": "General Order number {n}.",
+   "linePrefix": "General Order {n}. "
+  },
+  {
+   "id": "honor",
+   "title": "OCS Honor Code",
+   "ref": "B-3",
+   "lines": [
+    "An Officer Candidate will not lie, cheat, steal, or tolerate those who do."
+   ]
+  },
+  {
+   "id": "lead",
+   "title": "ADP 6-22 Definition of Leadership",
+   "ref": "B-5",
+   "lines": [
+    "Leadership is the activity of influencing people by providing purpose, direction, and motivation to accomplish the mission and improve the organization."
+   ]
+  },
+  {
+   "id": "creed",
+   "title": "Soldier's Creed",
+   "ref": "B-19",
+   "lines": [
+    "I am an American Soldier.",
+    "I am a Warrior and a member of a team.",
+    "I serve the people of the United States and live the Army Values.",
+    "I will always place the mission first.",
+    "I will never accept defeat.",
+    "I will never quit.",
+    "I will never leave a fallen comrade.",
+    "I am disciplined, physically and mentally tough, trained, and proficient in my warrior tasks and drills.",
+    "I always maintain my arms, my equipment and myself.",
+    "I am an expert, and I am a professional.",
+    "I stand ready to deploy, engage, and destroy the enemies of the United States of America in close combat.",
+    "I am a guardian of freedom and the American way of life.",
+    "I am an American Soldier."
+   ]
+  },
+  {
+   "id": "coc",
+   "title": "Code of Conduct",
+   "ref": "B-23",
+   "lines": [
+    "I. I am an American, fighting in the forces which guard my country and our way of life. I am prepared to give my life in their defense.",
+    "II. I will never surrender of my own free will. If in command, I will never surrender the members of my command while they still have the means to resist.",
+    "III. If I am captured, I will continue to resist by all means available. I will make every effort to escape and aid others to escape. I will accept neither parole nor special favors from the enemy.",
+    "IV. If I become a prisoner of war, I will keep faith with my fellow prisoners. I will give no information or take part in any action which might be harmful to my comrades. If I am senior, I will take command. If not, I will obey the lawful orders of those appointed over me and will back them up in every way.",
+    "V. When questioned, should I become a prisoner of war, I am required to give name, rank, service number and date of birth. I will evade answering further questions to the utmost of my ability. I will make no oral or written statements disloyal to my country and its allies or harmful to their cause.",
+    "VI. I will never forget that I am an American, fighting for freedom, responsible for my actions, and dedicated to the principles which made my country free. I will trust in my God and in the United States of America."
+   ],
+   "prompt": "Article {roman} of the Code of Conduct.",
+   "partial": "Article {roman} of the Code of Conduct.",
+   "linePrefix": "Article {word}. "
+  },
+  {
+   "id": "alma",
+   "title": "AMA Alma Mater",
+   "ref": "B-24",
+   "lines": [
+    "Among the hills of Alabama",
+    "Standing drab and gray",
+    "There's an old, abandoned barracks,",
+    "Home of AMA",
+    "Onward ever, backward never,",
+    "Our mission shall be done,",
+    "Follow me, oh gallant brother,",
+    "Till the battle's won.",
+    "Taught to lead,",
+    "Never surrender,",
+    "And hear our battle cry,",
+    "To the port of embarkation,",
+    "Follow me with pride."
+   ]
+  },
+  {
+   "id": "song",
+   "title": "The Army Song",
+   "ref": "B-20",
+   "lines": [
+    "March along, sing our song, with the Army of the free.",
+    "Count the brave, count the true, who have fought to victory.",
+    "We're the Army and proud of our name!",
+    "We're the Army and proudly proclaim:",
+    "First to fight for the right, and to build our nation's might, and the Army goes rolling along.",
+    "Proud of all we have done, fighting till the battle's won, and the Army goes rolling along.",
+    "Then it's Hi! Hi! Hey! The Army's on its way.",
+    "Count off the cadence loud and strong!",
+    "For where're we go, you will always know that the Army goes rolling along."
+   ]
+  },
+  {
+   "id": "schofield",
+   "title": "Schofield's Definition of Discipline",
+   "ref": "B-21",
+   "lines": [
+    "The discipline which makes the soldiers of a free country reliable in battle is not to be gained by harsh or tyrannical treatment.",
+    "On the contrary, such treatment is far more likely to destroy than to make an army.",
+    "It is possible to impart instruction and to give commands in such manner and such a tone of voice to inspire in the soldier no feeling but an intense desire to obey, while the opposite manner and tone of voice cannot fail to excite strong resentment and a desire to disobey.",
+    "The one mode or the other of dealing with subordinates springs from a corresponding spirit in the breast of the Commander.",
+    "\"He who feels the respect which is due to others cannot fail to inspire in them regard for himself, while he who feels, and hence manifests, disrespect toward others, especially his subordinates, cannot fail to inspire hatred against himself.\""
+   ],
+   "noArticle": true
+  },
+  {
+   "id": "opordx",
+   "title": "OPORD Outline (detailed)",
+   "ref": "B-6",
+   "lines": [
+    "1. Situation: Area of Interest; Area of Operations: Terrain, Weather; Enemy Forces (Latest Intelligence); Friendly Forces: Two Levels up, One Level up, Adjacent Units; Attachments and Detachments: Who, Why.",
+    "2. Mission: Who, What, When, Where, Why.",
+    "3. Execution: Leader's Intent; Concept of Operations; Scheme of Movement and Maneuver; Tasks to Subordinate Units; Coordinating Instructions: Time Schedule, CCIR (PIR and FFIR), EEFI, Risk Reduction Control Measures, Rules of Engagement, Environment Considerations, Protection, Handling of EPW.",
+    "4. Sustainment: Logistic: Supply and Field Services, Distribution and Resupply Operations, Maintenance, Transportation; Personnel Services Support; Tactical Combat Casualty Care: Care under Fire, Tactical Field Care, Tactical Evacuation.",
+    "5. Command and Signal: Command (Location of Leaders); Control (Command Post Location); Signal: Radio Frequencies, Passwords / Running Passwords, Pyrotechnic Signals."
+   ],
+   "prompt": "Paragraph {n} of the OPORD, with its subparagraphs.",
+   "partial": "Paragraph {n} of the OPORD, with its subparagraphs."
+  },
+  {
+   "id": "marshall",
+   "title": "Marshall's Definition of Leadership",
+   "ref": "B-22",
+   "lines": [
+    "You must lead men in war by bringing them along to endure and display qualities of fortitude that are beyond the average man's thought of what he / she should be expected to do.",
+    "You must inspire them when they are hungry and exhausted and desperately uncomfortable and in great danger.",
+    "Only a man of positive characteristics of leadership with the physical stamina that goes with it can function under those conditions."
+   ],
+   "noArticle": true
+  }
+ ],
+ "sequences": [
+  {
+   "id": "chain",
+   "title": "Chain of Command",
+   "ref": "B-4",
+   "steps": [
+    "Commander in Chief",
+    "Secretary of War",
+    "Secretary of the Army",
+    "Chairman, Joint Chiefs of Staff",
+    "Army Chief of Staff",
+    "NGB",
+    "Battalion Commander",
+    "Company Commander",
+    "Senior Training Officer / Executive Officer",
+    "Platoon Training Officer"
+   ]
+  },
+  {
+   "id": "tlp",
+   "title": "Troop Leading Procedures (8 steps)",
+   "ref": "B-11",
+   "steps": [
+    "Receive the Mission",
+    "Issue the Warning Order",
+    "Make a Tentative Plan",
+    "Initiate Movement",
+    "Conduct Reconnaissance",
+    "Complete the Plan",
+    "Issue the Complete Order",
+    "Supervise"
+   ]
+  },
+  {
+   "id": "risk",
+   "title": "Risk Management Process",
+   "ref": "B-17",
+   "steps": [
+    "Identify hazards",
+    "Assess hazards to determine risks",
+    "Develop controls and make risk decisions",
+    "Implement controls",
+    "Supervise and evaluate"
+   ]
+  },
+  {
+   "id": "patrol",
+   "title": "5 Principles of Patrolling",
+   "ref": "B-16",
+   "steps": [
+    "Planning",
+    "Reconnaissance",
+    "Security",
+    "Control",
+    "Common Sense"
+   ]
+  },
+  {
+   "id": "oe",
+   "title": "Operational Environment Variables (PMESII-PT)",
+   "ref": "B-9",
+   "steps": [
+    "Political",
+    "Military",
+    "Economic",
+    "Social",
+    "Information",
+    "Infrastructure",
+    "Physical Environment",
+    "Time"
+   ]
+  },
+  {
+   "id": "mett",
+   "title": "METT-TC",
+   "ref": "B-10",
+   "steps": [
+    "Mission",
+    "Enemy / Equipment",
+    "Troops available",
+    "Terrain you will operate in",
+    "Time available / Time of day",
+    "Civilian considerations"
+   ]
+  },
+  {
+   "id": "oacok",
+   "title": "Military Aspects of Terrain (OACOK)",
+   "ref": "B-13",
+   "steps": [
+    "Observation and fields of fire",
+    "Avenues of approach",
+    "Cover and concealment",
+    "Obstacles",
+    "Key terrain"
+   ]
+  },
+  {
+   "id": "staff",
+   "title": "Military Staff Sections (S1–S9)",
+   "ref": "B-8",
+   "steps": [
+    "S1 – Personnel Administration",
+    "S2 – Military Intelligence",
+    "S3 – Operations",
+    "S4 – Logistics",
+    "S5 – Plans",
+    "S6 – Signal",
+    "S8 – Finance",
+    "S9 – Civil/Military Affairs"
+   ]
+  },
+  {
+   "id": "medevac",
+   "title": "9-Line MEDEVAC Request",
+   "ref": "B-18",
+   "steps": [
+    "Line 1 – Location of pick-up site",
+    "Line 2 – Frequency, call sign",
+    "Line 3 – # of patients by precedence",
+    "Line 4 – Special equipment",
+    "Line 5 – # of patients by type",
+    "Line 6 – Security of pick-up site",
+    "Line 7 – Method of marking pick-up site",
+    "Line 8 – Patient nationality/status",
+    "Line 9 – NBC contamination / terrain description"
+   ]
+  },
+  {
+   "id": "cff",
+   "title": "Call for Fire (elements)",
+   "ref": "B-15",
+   "steps": [
+    "Observer identification",
+    "Warning order",
+    "Target location",
+    "Target description",
+    "Method of engagement",
+    "Method of fire and control"
+   ]
+  },
+  {
+   "id": "opord",
+   "title": "5-Paragraph OPORD",
+   "ref": "B-6",
+   "steps": [
+    "Situation",
+    "Mission",
+    "Execution",
+    "Sustainment",
+    "Command and Signal"
+   ]
+  },
+  {
+   "id": "mdmp",
+   "title": "MDMP (7 steps)",
+   "ref": "B-12",
+   "steps": [
+    "Receipt of Mission",
+    "Mission Analysis",
+    "COA Development",
+    "COA Analysis (War Game)",
+    "COA Comparison",
+    "COA Approval",
+    "Orders Production"
+   ]
+  },
+  {
+   "id": "supply",
+   "title": "Classes of Supply (I–X)",
+   "ref": "B-7",
+   "steps": [
+    "Class I – Rations",
+    "Class II – Expendables",
+    "Class III – POL",
+    "Class IV – Barrier material",
+    "Class V – Ammunition",
+    "Class VI – Sundry",
+    "Class VII – Major end items",
+    "Class VIII – Medical",
+    "Class IX – Repair parts",
+    "Class X – Material to support nonmilitary programs"
+   ]
+  },
+  {
+   "id": "wff",
+   "title": "Warfighting Functions / Elements of Combat Power",
+   "ref": "B-14",
+   "steps": [
+    "Mission Command",
+    "Movement and Maneuver",
+    "Intelligence",
+    "Fires",
+    "Sustainment",
+    "Protection"
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "cat": "Courtesies",
+   "q": "How is a candidate titled?",
+   "a": "\"Officer Candidate (Last Name)\"",
+   "w": [
+    "\"Candidate (Last Name)\"",
+    "\"Cadet (Last Name)\"",
+    "\"OC (Last Name)\""
+   ]
+  },
+  {
+   "cat": "Courtesies",
+   "q": "How is a Senior Officer Candidate addressed?",
+   "a": "\"Senior Officer Candidate (Last Name)\"",
+   "w": [
+    "\"Senior Candidate (Last Name)\"",
+    "\"Officer Candidate (Last Name), Senior\"",
+    "\"Senior OC (Last Name)\""
+   ]
+  },
+  {
+   "cat": "Courtesies",
+   "q": "What is saluting distance at OCS?",
+   "a": "The distance at which a candidate recognizes an Officer",
+   "w": [
+    "6 paces",
+    "30 paces",
+    "Within 6 steps"
+   ]
+  },
+  {
+   "cat": "Courtesies",
+   "q": "When addressed by an NCO, what position do you take?",
+   "a": "Parade rest",
+   "w": [
+    "Attention",
+    "At ease",
+    "Modified attention"
+   ]
+  },
+  {
+   "cat": "Courtesies",
+   "q": "When addressed by an Officer, what position do you take?",
+   "a": "Attention",
+   "w": [
+    "Parade rest",
+    "At ease",
+    "Modified parade rest"
+   ]
+  },
+  {
+   "cat": "Courtesies",
+   "q": "Reply when addressed by an NCO?",
+   "a": "\"Sergeant, Officer Candidate [Last Name].\"",
+   "w": [
+    "\"Sir/Ma'am, Officer Candidate [Last Name].\"",
+    "\"Yes, Sergeant!\"",
+    "\"Officer Candidate [Last Name], Sergeant.\""
+   ]
+  },
+  {
+   "cat": "Courtesies",
+   "q": "Greeting of the day: \"Good morning\" runs from when to when?",
+   "a": "0001 to 1159",
+   "w": [
+    "0500 to 1200",
+    "0001 to 1200",
+    "0600 to 1159"
+   ]
+  },
+  {
+   "cat": "Courtesies",
+   "q": "Greeting of the day: \"Good afternoon\" runs from when to when?",
+   "a": "1200 to 1759",
+   "w": [
+    "1200 to 1800",
+    "1300 to 1759",
+    "1159 to 1700"
+   ]
+  },
+  {
+   "cat": "Courtesies",
+   "q": "Greeting of the day: \"Good evening\" runs from when to when?",
+   "a": "1800 to 2400",
+   "w": [
+    "1700 to 2400",
+    "1800 to 0001",
+    "1759 to 2359"
+   ]
+  },
+  {
+   "cat": "Courtesies",
+   "q": "During duty hours an Officer enters the company area. What does the first candidate call?",
+   "a": "\"Company/Platoon/Squad/Group, Attention\"",
+   "w": [
+    "\"At ease\"",
+    "\"Make way\"",
+    "\"Officer on deck\""
+   ]
+  },
+  {
+   "cat": "Courtesies",
+   "q": "An NCO (no Officer present) enters the area. What is called?",
+   "a": "\"At ease\"",
+   "w": [
+    "\"Attention\"",
+    "\"Make way\"",
+    "\"Parade rest\""
+   ]
+  },
+  {
+   "cat": "Courtesies",
+   "q": "Cadre enter a hallway/stairwell. At how many steps away do you go to attention against the wall and call \"Make way\"?",
+   "a": "Six steps",
+   "w": [
+    "Three steps",
+    "Ten steps",
+    "Twelve steps"
+   ]
+  },
+  {
+   "cat": "Courtesies",
+   "q": "Making way: what must touch the wall?",
+   "a": "Shoulders, buttocks and heels",
+   "w": [
+    "Back and heels",
+    "Head, shoulders and heels",
+    "Shoulders only"
+   ]
+  },
+  {
+   "cat": "Courtesies",
+   "q": "Can greetings be extended at the double time?",
+   "a": "No. Slow to quick time, salute and greet, then resume double time",
+   "w": [
+    "Yes, without slowing",
+    "Only the OC in charge, at double time",
+    "Yes, but no salute"
+   ]
+  },
+  {
+   "cat": "Courtesies",
+   "q": "In civilian clothes during Reveille/Retreat, what do you do?",
+   "a": "Stand at attention, hand over heart",
+   "w": [
+    "Render a hand salute",
+    "Stand at parade rest",
+    "Continue moving quietly"
+   ]
+  },
+  {
+   "cat": "Courtesies",
+   "q": "In a group in a military vehicle or bus during Retreat?",
+   "a": "Remain in the vehicle; the senior person dismounts and salutes",
+   "w": [
+    "Everyone dismounts and salutes",
+    "Everyone salutes from their seat",
+    "The driver dismounts and salutes"
+   ]
+  },
+  {
+   "cat": "Reporting",
+   "q": "Entering a room: how do you knock?",
+   "a": "Three times, palm of the right hand, on the right door frame",
+   "w": [
+    "Twice with the knuckles on the door",
+    "Three times with the knuckles on the door",
+    "Once, firmly, on the left door frame"
+   ]
+  },
+  {
+   "cat": "Reporting",
+   "q": "Reporting to an Officer: how far from the desk do you halt?",
+   "a": "Two steps, centered",
+   "w": [
+    "One step",
+    "Three steps",
+    "Six steps"
+   ]
+  },
+  {
+   "cat": "Reporting",
+   "q": "Dismissal from an Officer: first movement?",
+   "a": "One step to the rear with the left foot, then salute",
+   "w": [
+    "About face, then salute",
+    "One step back with the right foot",
+    "Salute, then two steps back"
+   ]
+  },
+  {
+   "cat": "Reporting",
+   "q": "How does a reply to an Officer end?",
+   "a": "Not with Sir/Ma'am, unless the reply is \"Yes\" or \"No\"",
+   "w": [
+    "Always with Sir/Ma'am",
+    "With \"Officer Candidate [Name]\"",
+    "With \"It Shall Be Done\""
+   ]
+  },
+  {
+   "cat": "Movement",
+   "q": "How many candidates constitute a formation?",
+   "a": "Three or more",
+   "w": [
+    "Two or more",
+    "Four or more",
+    "A full squad"
+   ]
+  },
+  {
+   "cat": "Movement",
+   "q": "Formation on footpaths/sidewalks marches in how many columns?",
+   "a": "A single column",
+   "w": [
+    "Two columns",
+    "Three columns",
+    "Four columns"
+   ]
+  },
+  {
+   "cat": "Movement",
+   "q": "Minimum number of road guards for a company formation movement?",
+   "a": "Four",
+   "w": [
+    "Two",
+    "Six",
+    "One per platoon"
+   ]
+  },
+  {
+   "cat": "Movement",
+   "q": "Front road guards lead the element by how far (6-4)?",
+   "a": "25 meters",
+   "w": [
+    "30 feet",
+    "50 meters",
+    "10 meters"
+   ]
+  },
+  {
+   "cat": "Movement",
+   "q": "Rear road guards trail the element by how far (6-4)?",
+   "a": "30 feet",
+   "w": [
+    "25 meters",
+    "50 feet",
+    "10 feet"
+   ]
+  },
+  {
+   "cat": "Movement",
+   "q": "During limited visibility, road guards increase distance to?",
+   "a": "50 feet",
+   "w": [
+    "100 feet",
+    "50 meters",
+    "75 feet"
+   ]
+  },
+  {
+   "cat": "Movement",
+   "q": "What must be exchanged when the Guidon is surrendered?",
+   "a": "\"On my honor\"",
+   "w": [
+    "\"It Shall Be Done\"",
+    "\"Follow me\"",
+    "\"I have the Guidon\""
+   ]
+  },
+  {
+   "cat": "Movement",
+   "q": "What must be removed to secure the Guidon?",
+   "a": "The \"Key\"",
+   "w": [
+    "The streamer",
+    "The finial",
+    "The cover"
+   ]
+  },
+  {
+   "cat": "Movement",
+   "q": "Who may direct the Guidon bearer to surrender the Guidon?",
+   "a": "Senior Platoon Trainer, Company Trainer, or First Sergeant Trainer",
+   "w": [
+    "Any Officer",
+    "The Candidate Company Commander",
+    "Any Cadre member"
+   ]
+  },
+  {
+   "cat": "Movement",
+   "q": "Marching troops have right of way over all traffic except?",
+   "a": "Emergency vehicles",
+   "w": [
+    "Military vehicles",
+    "Buses",
+    "Nothing; they always yield"
+   ]
+  },
+  {
+   "cat": "DFAC",
+   "q": "How long does the company have to enter and clear the DFAC?",
+   "a": "30–60 minutes",
+   "w": [
+    "15–30 minutes",
+    "45–90 minutes",
+    "20 minutes"
+   ]
+  },
+  {
+   "cat": "DFAC",
+   "q": "Who reads the menu?",
+   "a": "The XO",
+   "w": [
+    "The CO",
+    "The 1SG",
+    "The Chaplain"
+   ]
+  },
+  {
+   "cat": "DFAC",
+   "q": "What item does the XO accentuate last on the menu?",
+   "a": "\"AND BUTTER\"",
+   "w": [
+    "\"AND DESSERT\"",
+    "\"AND COFFEE\"",
+    "\"AND BREAD\""
+   ]
+  },
+  {
+   "cat": "DFAC",
+   "q": "Company response after the menu is read?",
+   "a": "\"Yum, Yum!\"",
+   "w": [
+    "\"It Shall Be Done!\"",
+    "\"Hooah!\"",
+    "\"Thank you, XO!\""
+   ]
+  },
+  {
+   "cat": "DFAC",
+   "q": "What does the Chaplain command before blessing the meal?",
+   "a": "\"Remove Headgear\"",
+   "w": [
+    "\"Ground Headgear\"",
+    "\"Uncover\"",
+    "\"Bow your heads\""
+   ]
+  },
+  {
+   "cat": "DFAC",
+   "q": "When headgear is replaced after the blessing, where goes the ACH chinstrap?",
+   "a": "On the back of the neck, not visible from the front",
+   "w": [
+    "Fastened on the chin",
+    "Tucked inside the helmet",
+    "Hanging loose"
+   ]
+  },
+  {
+   "cat": "DFAC",
+   "q": "What does the CO ask the most senior Platoon Trainer?",
+   "a": "\"What are the numbers?\"",
+   "w": [
+    "\"May we enter the DFAC?\"",
+    "\"What is the order of chow?\"",
+    "\"Is the company ready?\""
+   ]
+  },
+  {
+   "cat": "DFAC",
+   "q": "The \"numbers\" set reps for which three exercises?",
+   "a": "Leg tuck and twist, pull-ups, hand release push-ups",
+   "w": [
+    "Push-ups, sit-ups, pull-ups",
+    "Burpees, push-ups, squats",
+    "Plank, pull-ups, deadlifts"
+   ]
+  },
+  {
+   "cat": "DFAC",
+   "q": "Position while standing in line for the DFAC?",
+   "a": "Modified parade rest, reading OCSOP/doctrine",
+   "w": [
+    "Attention",
+    "At ease",
+    "Modified attention"
+   ]
+  },
+  {
+   "cat": "DFAC",
+   "q": "Door guard command?",
+   "a": "\"Next *number* Candidates into the dining facility.\"",
+   "w": [
+    "\"Next squad, move out.\"",
+    "\"Enter.\"",
+    "\"Next in line.\""
+   ]
+  },
+  {
+   "cat": "DFAC",
+   "q": "Which candidates will not talk inside the DFAC?",
+   "a": "Basic and Intermediate Officer Candidates",
+   "w": [
+    "All candidates",
+    "Only Basic candidates",
+    "None; quiet talk is allowed"
+   ]
+  },
+  {
+   "cat": "DFAC",
+   "q": "Seating guard fills seats in what order?",
+   "a": "Furthest from the serving line to nearest",
+   "w": [
+    "Nearest to the serving line first",
+    "By platoon",
+    "Front of the room to back"
+   ]
+  },
+  {
+   "cat": "DFAC",
+   "q": "Is short order food authorized for Officer Candidates?",
+   "a": "No, not at any time",
+   "w": [
+    "Yes, in Phase III",
+    "Yes, for Senior Candidates",
+    "Only on weekends"
+   ]
+  },
+  {
+   "cat": "DFAC",
+   "q": "In the DFAC, who rates an \"At ease\" exception?",
+   "a": "LTC or above, or CSM or above",
+   "w": [
+    "Any Officer",
+    "MAJ or above",
+    "Any Cadre member"
+   ]
+  },
+  {
+   "cat": "DFAC",
+   "q": "Exiting the DFAC?",
+   "a": "Exit the rear and double time to formation with a battle buddy",
+   "w": [
+    "Exit the front and walk back alone",
+    "Wait for the whole company inside",
+    "Exit and form up at the door"
+   ]
+  },
+  {
+   "cat": "Classroom",
+   "q": "Class response to \"Take Seats!\"?",
+   "a": "\"It Shall Be Done!\"",
+   "w": [
+    "\"Yes, Sir/Ma'am!\"",
+    "\"Hooah!\"",
+    "\"Lead the way!\""
+   ]
+  },
+  {
+   "cat": "Classroom",
+   "q": "Command given before the class leader reports the class ready?",
+   "a": "\"Uncover!\"",
+   "w": [
+    "\"Ground your equipment!\"",
+    "\"Take seats!\"",
+    "\"Class, attention!\""
+   ]
+  },
+  {
+   "cat": "Classroom",
+   "q": "Classroom seats fill in what order?",
+   "a": "Front to rear",
+   "w": [
+    "Rear to front",
+    "By squad",
+    "Left to right only"
+   ]
+  },
+  {
+   "cat": "Classroom",
+   "q": "Where does the class leadership sit?",
+   "a": "In the back of the room",
+   "w": [
+    "In the front row",
+    "Next to the instructor",
+    "Near the door"
+   ]
+  },
+  {
+   "cat": "Classroom",
+   "q": "Feeling sleepy in class?",
+   "a": "Move to the rear with notes and stand at parade rest",
+   "w": [
+    "Stand at your seat",
+    "Ask to step out",
+    "Do push-ups at the rear"
+   ]
+  },
+  {
+   "cat": "Classroom",
+   "q": "Asking a question: sequence?",
+   "a": "Raise hand; when recognized, rise to attention, state name, then parade rest and ask",
+   "w": [
+    "Stand at parade rest and ask",
+    "Raise hand and ask seated",
+    "Rise to attention and ask"
+   ]
+  },
+  {
+   "cat": "Classroom",
+   "q": "Final march-out commands?",
+   "a": "\"Secure your gear!\" \"Face the aisle!\" \"From front to rear, left to right, March out!\"",
+   "w": [
+    "\"Fall out!\"",
+    "\"Class dismissed!\"",
+    "\"Ground your equipment! March out!\""
+   ]
+  },
+  {
+   "cat": "Accountability",
+   "q": "When are you late to formation?",
+   "a": "When you are not in your platoon when \"Fall in\" is given",
+   "w": [
+    "Five minutes before formation",
+    "After the 1SG receives the report",
+    "When the CO arrives"
+   ]
+  },
+  {
+   "cat": "Accountability",
+   "q": "Candidate 1SG must have accountability no later than?",
+   "a": "5 minutes prior to any formation",
+   "w": [
+    "10 minutes prior",
+    "At the formation",
+    "15 minutes prior"
+   ]
+  },
+  {
+   "cat": "Accountability",
+   "q": "Unaccounted soldiers are reported as?",
+   "a": "\"Out of ranks\"",
+   "w": [
+    "\"AWOL\"",
+    "\"Missing\"",
+    "\"Unknown\""
+   ]
+  },
+  {
+   "cat": "Accountability",
+   "q": "What time is sick call?",
+   "a": "0500 unless otherwise directed",
+   "w": [
+    "0600",
+    "0430",
+    "0700"
+   ]
+  },
+  {
+   "cat": "Accountability",
+   "q": "Total hours of missed POI training allowed before dismissal/recycle recommendation?",
+   "a": "8 hours",
+   "w": [
+    "4 hours",
+    "12 hours",
+    "24 hours"
+   ]
+  },
+  {
+   "cat": "Accountability",
+   "q": "Mail is delivered on what days (Phase I, II-Accelerated, III)?",
+   "a": "Monday through Friday",
+   "w": [
+    "Daily",
+    "Weekends only",
+    "Monday, Wednesday, Friday"
+   ]
+  },
+  {
+   "cat": "Accountability",
+   "q": "Maximum package size?",
+   "a": "A shoe/boot box",
+   "w": [
+    "A footlocker",
+    "12 x 12 inches",
+    "No limit"
+   ]
+  },
+  {
+   "cat": "Accountability",
+   "q": "Red Cross emergency number?",
+   "a": "877-272-7337",
+   "w": [
+    "800-733-2767",
+    "877-733-2767",
+    "888-272-7337"
+   ]
+  },
+  {
+   "cat": "Leadership",
+   "q": "What are the \"Top Three\"?",
+   "a": "Company Commander, Executive Officer, First Sergeant",
+   "w": [
+    "CO, PL, PSG",
+    "XO, 1SG, PSG",
+    "CO, XO, PL"
+   ]
+  },
+  {
+   "cat": "Leadership",
+   "q": "How often do leadership positions rotate in Phase I?",
+   "a": "Normally every 24 hours",
+   "w": [
+    "Every 48 hours",
+    "Every week",
+    "Every 12 hours"
+   ]
+  },
+  {
+   "cat": "Leadership",
+   "q": "Max length of platoon leadership positions in Phase II?",
+   "a": "48 hours or 1 IDT period",
+   "w": [
+    "24 hours",
+    "72 hours",
+    "One week"
+   ]
+  },
+  {
+   "cat": "Leadership",
+   "q": "Which positions are evaluated and need formal counseling?",
+   "a": "Squad leader and above",
+   "w": [
+    "Team leader and above",
+    "Platoon leader and above",
+    "Top Three only"
+   ]
+  },
+  {
+   "cat": "Leadership",
+   "q": "Who is responsible for all the company does or fails to do?",
+   "a": "The Candidate Company Commander",
+   "w": [
+    "The Candidate XO",
+    "The Candidate 1SG",
+    "The Platoon Trainer"
+   ]
+  },
+  {
+   "cat": "Leadership",
+   "q": "Who assumes command in the CO's absence?",
+   "a": "The XO",
+   "w": [
+    "The 1SG",
+    "The senior PL",
+    "The Platoon Trainer"
+   ]
+  },
+  {
+   "cat": "Leadership",
+   "q": "Who maintains the XO's book?",
+   "a": "The Candidate XO",
+   "w": [
+    "The Candidate CO",
+    "The Candidate 1SG",
+    "The PSG"
+   ]
+  },
+  {
+   "cat": "Leadership",
+   "q": "Who marches the platoon to the DFAC?",
+   "a": "The Platoon Sergeant",
+   "w": [
+    "The Platoon Leader",
+    "The Squad Leaders",
+    "The 1SG"
+   ]
+  },
+  {
+   "cat": "Leadership",
+   "q": "Rater for Squad Leader, PSG and PL?",
+   "a": "PLT Trainer",
+   "w": [
+    "CO",
+    "1SG",
+    "SR Trainer"
+   ]
+  },
+  {
+   "cat": "Leadership",
+   "q": "Two assessment forms used?",
+   "a": "Self-Assessment Report and Spot Report",
+   "w": [
+    "DA 4856 and OER",
+    "Spot Report and NCOER",
+    "AAR and Self-Assessment"
+   ]
+  },
+  {
+   "cat": "Leadership",
+   "q": "Number of squad leaders per platoon?",
+   "a": "Three to four",
+   "w": [
+    "Two",
+    "Four to five",
+    "Exactly three"
+   ]
+  },
+  {
+   "cat": "Honor",
+   "q": "What is quibbling?",
+   "a": "Creating a false impression through evasive wording, omitting relevant facts or partial truth",
+   "w": [
+    "Arguing with cadre",
+    "Cheating on homework",
+    "Complaining about details"
+   ]
+  },
+  {
+   "cat": "Honor",
+   "q": "What is \"tolerating\"?",
+   "a": "Having firsthand knowledge of an honor violation and not confronting or reporting it",
+   "w": [
+    "Hearing a rumor and not reporting it",
+    "Letting a peer borrow your gear",
+    "Ignoring a policy violation"
+   ]
+  },
+  {
+   "cat": "Honor",
+   "q": "Two parts of an honor violation?",
+   "a": "The act and the intent",
+   "w": [
+    "The act and the witness",
+    "The report and the board",
+    "The intent and the result"
+   ]
+  },
+  {
+   "cat": "Honor",
+   "q": "Most important factor in determining an honor violation?",
+   "a": "Intent",
+   "w": [
+    "The act",
+    "The number of witnesses",
+    "Rank of the accuser"
+   ]
+  },
+  {
+   "cat": "Honor",
+   "q": "Fraternization, unauthorized departure, unauthorized items are what kind of violation?",
+   "a": "Policy violations (handled as disciplinary matters)",
+   "w": [
+    "Honor Code violations",
+    "Mistakes",
+    "UCMJ offenses only"
+   ]
+  },
+  {
+   "cat": "Honor",
+   "q": "Response to a frivolous personal question?",
+   "a": "\"Sir, that is a personal matter.\"",
+   "w": [
+    "\"No comment.\"",
+    "\"I'd rather not say.\"",
+    "You must answer fully"
+   ]
+  },
+  {
+   "cat": "Policies",
+   "q": "Maximum words per corrective essay?",
+   "a": "1000 words",
+   "w": [
+    "500 words",
+    "1500 words",
+    "2000 words"
+   ]
+  },
+  {
+   "cat": "Policies",
+   "q": "Maximum prep time per 1000-word essay?",
+   "a": "One duty day",
+   "w": [
+    "Two duty days",
+    "12 hours",
+    "One week"
+   ]
+  },
+  {
+   "cat": "Policies",
+   "q": "Corrective physical training may not exceed how many repetitions?",
+   "a": "Five",
+   "w": [
+    "Ten",
+    "Twenty",
+    "Three"
+   ]
+  },
+  {
+   "cat": "Policies",
+   "q": "Barracks doors must be?",
+   "a": "Open at all times",
+   "w": [
+    "Closed after lights out",
+    "Locked when empty",
+    "Open during duty hours"
+   ]
+  },
+  {
+   "cat": "Policies",
+   "q": "Where do candidates change?",
+   "a": "In the latrine",
+   "w": [
+    "In their room with the door closed",
+    "In the bay",
+    "Anywhere in the barracks"
+   ]
+  },
+  {
+   "cat": "Policies",
+   "q": "Are mustaches authorized at OCS?",
+   "a": "No",
+   "w": [
+    "Yes, IAW AR 670-1",
+    "Only for Senior Candidates",
+    "Only in Phase III"
+   ]
+  },
+  {
+   "cat": "Policies",
+   "q": "Are cell phones authorized at OCS?",
+   "a": "No. Turned in to the BN S1/BNQA on Day 1",
+   "w": [
+    "Yes, after duty hours",
+    "Yes, during personal time",
+    "Only for emergencies"
+   ]
+  },
+  {
+   "cat": "Policies",
+   "q": "When must you tell your Platoon Trainer about prescription medications?",
+   "a": "Day 1",
+   "w": [
+    "By the end of week one",
+    "Before Phase I",
+    "Only if asked"
+   ]
+  },
+  {
+   "cat": "Policies",
+   "q": "By when must all candidates read the SOP?",
+   "a": "By the end of week one",
+   "w": [
+    "Day 1",
+    "Before Phase I",
+    "End of Phase I"
+   ]
+  },
+  {
+   "cat": "Policies",
+   "q": "Daily garrison uniform?",
+   "a": "OCP with the FLC and 3-day assault pack",
+   "w": [
+    "OCP only",
+    "APFU",
+    "OCP with ruck"
+   ]
+  },
+  {
+   "cat": "Policies",
+   "q": "Minimum sets of OCP?",
+   "a": "4",
+   "w": [
+    "2",
+    "3",
+    "5"
+   ]
+  },
+  {
+   "cat": "Policies",
+   "q": "Minimum sets of APFU?",
+   "a": "2",
+   "w": [
+    "1",
+    "3",
+    "4"
+   ]
+  },
+  {
+   "cat": "Policies",
+   "q": "Canteens: how many and where?",
+   "a": "Two, on the pistol belt over the hip pockets",
+   "w": [
+    "One, on the right hip",
+    "Two, on the front of the FLC",
+    "One, in the assault pack"
+   ]
+  },
+  {
+   "cat": "Policies",
+   "q": "Canteens in the wall locker should be?",
+   "a": "Empty",
+   "w": [
+    "Full",
+    "Half full",
+    "Removed"
+   ]
+  },
+  {
+   "cat": "Policies",
+   "q": "Excess FLC straps are folded how?",
+   "a": "Toward the buckle in a 1-inch fold, secured with tape",
+   "w": [
+    "Cut off",
+    "Rolled and tucked",
+    "2-inch fold with rubber bands"
+   ]
+  },
+  {
+   "cat": "Policies",
+   "q": "Prescribed headgear at OCS?",
+   "a": "The ACH, with a soft cap always in your possession",
+   "w": [
+    "Patrol cap",
+    "Beret",
+    "Boonie hat"
+   ]
+  },
+  {
+   "cat": "Course",
+   "q": "OCS mission?",
+   "a": "Trains, educates, and commissions officers to provide the Army with leaders of character who live by the Army ethic",
+   "w": [
+    "Trains NCOs for commissioning",
+    "Develops technical skills for lieutenants",
+    "Selects candidates for West Point"
+   ]
+  },
+  {
+   "cat": "Course",
+   "q": "Phase I foot march?",
+   "a": "6-Mile",
+   "w": [
+    "9-Mile",
+    "12-Mile",
+    "4-Mile"
+   ]
+  },
+  {
+   "cat": "Course",
+   "q": "Phase II physical events?",
+   "a": "9-Mile and 12-Mile Foot Marches and a 4-Mile Company Run",
+   "w": [
+    "6-Mile Foot March and 2-Mile run",
+    "12-Mile Foot March only",
+    "ACFT and 5-Mile run"
+   ]
+  },
+  {
+   "cat": "Course",
+   "q": "How many written exams in Phase I?",
+   "a": "2 (plus day and night land nav practical exams)",
+   "w": [
+    "3",
+    "5",
+    "1"
+   ]
+  },
+  {
+   "cat": "Course",
+   "q": "How many written exams in Phase II?",
+   "a": "5",
+   "w": [
+    "2",
+    "3",
+    "6"
+   ]
+  },
+  {
+   "cat": "Course",
+   "q": "How many retests per exam?",
+   "a": "One",
+   "w": [
+    "Two",
+    "None",
+    "Unlimited with approval"
+   ]
+  },
+  {
+   "cat": "Course",
+   "q": "FLX squad lane length?",
+   "a": "300–400 meters",
+   "w": [
+    "100–200 meters",
+    "500–600 meters",
+    "1 kilometer"
+   ]
+  },
+  {
+   "cat": "Course",
+   "q": "Max share of the class that can be Honor Graduates?",
+   "a": "33%",
+   "w": [
+    "10%",
+    "20%",
+    "50%"
+   ]
+  },
+  {
+   "cat": "Course",
+   "q": "Award for the top candidate in each OCS class in each state?",
+   "a": "Erickson Trophy / Distinguished Honor Graduate",
+   "w": [
+    "Leadership Excellence Award",
+    "Commandant's List",
+    "Physical Readiness Award"
+   ]
+  },
+  {
+   "cat": "Course",
+   "q": "Who is not eligible for honors?",
+   "a": "Recycled candidates (except medical recycles in good standing) and anyone who retests on an academic exam",
+   "w": [
+    "Prior-service candidates",
+    "Candidates under 21",
+    "Anyone with a negative spot report"
+   ]
+  },
+  {
+   "cat": "Course",
+   "q": "Minimum record ACFTs?",
+   "a": "Two (before Phase I and before Phase III)",
+   "w": [
+    "One",
+    "Three",
+    "One per phase"
+   ]
+  },
+  {
+   "cat": "Course",
+   "q": "Factors for Senior Status?",
+   "a": "Leadership evaluations, academic average, APFT score, peer evaluations",
+   "w": [
+    "Time in course only",
+    "PT score only",
+    "Cadre vote"
+   ]
+  },
+  {
+   "cat": "Course",
+   "q": "Who decides when candidates are eligible for Senior Status?",
+   "a": "The Senior Platoon Trainer",
+   "w": [
+    "The Company Commander",
+    "The Commandant",
+    "A peer vote"
+   ]
+  },
+  {
+   "cat": "Course",
+   "q": "School motto?",
+   "a": "\"It Shall Be Done\"",
+   "w": [
+    "\"Follow Me\"",
+    "\"This We'll Defend\"",
+    "\"Lead the Way\""
+   ]
+  },
+  {
+   "cat": "Tactical",
+   "q": "MEDEVAC precedence: URGENT means evacuate within?",
+   "a": "2 hours",
+   "w": [
+    "1 hour",
+    "4 hours",
+    "24 hours"
+   ],
+   "req": "B-18"
+  },
+  {
+   "cat": "Tactical",
+   "q": "MEDEVAC precedence: PRIORITY means evacuate within?",
+   "a": "4 hours",
+   "w": [
+    "2 hours",
+    "8 hours",
+    "24 hours"
+   ],
+   "req": "B-18"
+  },
+  {
+   "cat": "Tactical",
+   "q": "MEDEVAC precedence: ROUTINE means evacuate within?",
+   "a": "24 hours",
+   "w": [
+    "4 hours",
+    "12 hours",
+    "48 hours"
+   ],
+   "req": "B-18"
+  },
+  {
+   "cat": "Tactical",
+   "q": "9-Line, Line 6 \"X\" means?",
+   "a": "Enemy in area (armed escort required)",
+   "w": [
+    "No enemy",
+    "Possible enemy",
+    "Enemy in area (proceed with caution)"
+   ],
+   "req": "B-18"
+  },
+  {
+   "cat": "Tactical",
+   "q": "9-Line, Line 6 \"E\" means?",
+   "a": "Enemy in area (proceed with caution)",
+   "w": [
+    "Enemy in area (armed escort required)",
+    "No enemy",
+    "Possible enemy"
+   ],
+   "req": "B-18"
+  },
+  {
+   "cat": "Tactical",
+   "q": "9-Line, Line 4 \"B\" means?",
+   "a": "Hoist",
+   "w": [
+    "None",
+    "Extraction equipment",
+    "Ventilator"
+   ],
+   "req": "B-18"
+  },
+  {
+   "cat": "Tactical",
+   "q": "9-Line, Line 7 \"C\" means?",
+   "a": "Smoke signal",
+   "w": [
+    "Panels",
+    "Pyrotechnic",
+    "None"
+   ],
+   "req": "B-18"
+  },
+  {
+   "cat": "Tactical",
+   "q": "Call for fire: grid format?",
+   "a": "Two-character six-digit grid (e.g., NA123456)",
+   "w": [
+    "Eight-digit grid",
+    "Four-digit grid",
+    "Ten-digit grid"
+   ],
+   "req": "B-15"
+  },
+  {
+   "cat": "Tactical",
+   "q": "Call for fire: announcement for a polar plot?",
+   "a": "\"POLAR\"",
+   "w": [
+    "\"SHIFT\"",
+    "\"GRID\"",
+    "No announcement"
+   ],
+   "req": "B-15"
+  },
+  {
+   "cat": "Tactical",
+   "q": "Call for fire: announcement for a grid mission?",
+   "a": "No announcement",
+   "w": [
+    "\"GRID\"",
+    "\"POLAR\"",
+    "\"SHIFT\""
+   ],
+   "req": "B-15"
+  },
+  {
+   "cat": "Tactical",
+   "q": "Call for fire: standard trajectory?",
+   "a": "Low angle",
+   "w": [
+    "High angle",
+    "Danger close",
+    "Direct"
+   ],
+   "req": "B-15"
+  },
+  {
+   "cat": "Tactical",
+   "q": "Call for fire: standard sheaf?",
+   "a": "Parallel",
+   "w": [
+    "Converged",
+    "Open",
+    "Linear"
+   ],
+   "req": "B-15"
+  },
+  {
+   "cat": "Tactical",
+   "q": "Call for fire: standard method of control?",
+   "a": "Fire when ready",
+   "w": [
+    "At my command",
+    "Time on target",
+    "Cannot observe"
+   ],
+   "req": "B-15"
+  },
+  {
+   "cat": "Tactical",
+   "q": "Call for fire: \"Check fire\" means?",
+   "a": "Temporary halt in firing",
+   "w": [
+    "Stop loading rounds",
+    "Confirm target",
+    "Fire one round to check"
+   ],
+   "req": "B-15"
+  },
+  {
+   "cat": "Tactical",
+   "q": "Call for fire: omitting element size requests?",
+   "a": "One FA battery",
+   "w": [
+    "One gun",
+    "One battalion",
+    "One platoon"
+   ],
+   "req": "B-15"
+  },
+  {
+   "cat": "Tactical",
+   "q": "Call for fire: standard time interval when battery right/left is used?",
+   "a": "5 seconds",
+   "w": [
+    "10 seconds",
+    "3 seconds",
+    "15 seconds"
+   ],
+   "req": "B-15"
+  },
+  {
+   "cat": "TLPs",
+   "req": "B-11",
+   "q": "TLP step 1, Receive the Mission: what happens?",
+   "a": "Obtain clarification on the higher HQ plan, assess the situation, and allocate the time available for planning and preparation.",
+   "w": [
+    "Issue the best WARNO possible with the information at hand as soon as the initial assessment is done; update with more WARNOs.",
+    "Conduct course of action (COA) analysis to develop a tentative plan.",
+    "Supervise subordinates and inspect their personnel and equipment."
+   ]
+  },
+  {
+   "cat": "TLPs",
+   "req": "B-11",
+   "q": "TLP step 2, Issue the Warning Order: what happens?",
+   "a": "Issue the best WARNO possible with the information at hand as soon as the initial assessment is done; update with more WARNOs.",
+   "w": [
+    "Conduct any movement directed by higher or needed to continue preparation or position the unit for execution.",
+    "Adjust the tentative plan to fill in specific details based on reconnaissance.",
+    "Issue an OPORD verbally or in writing, supplemented with graphics and control measures, and check for understanding."
+   ]
+  },
+  {
+   "cat": "TLPs",
+   "req": "B-11",
+   "q": "TLP step 3, Make a Tentative Plan: what happens?",
+   "a": "Conduct course of action (COA) analysis to develop a tentative plan.",
+   "w": [
+    "Obtain clarification on the higher HQ plan, assess the situation, and allocate the time available for planning and preparation.",
+    "Issue the best WARNO possible with the information at hand as soon as the initial assessment is done; update with more WARNOs.",
+    "A continual process to confirm or deny information supporting the tentative plan; personally observe the AO before execution."
+   ]
+  },
+  {
+   "cat": "TLPs",
+   "req": "B-11",
+   "q": "TLP step 4, Initiate Movement: what happens?",
+   "a": "Conduct any movement directed by higher or needed to continue preparation or position the unit for execution.",
+   "w": [
+    "Conduct course of action (COA) analysis to develop a tentative plan.",
+    "Issue the best WARNO possible with the information at hand as soon as the initial assessment is done; update with more WARNOs.",
+    "A continual process to confirm or deny information supporting the tentative plan; personally observe the AO before execution."
+   ]
+  },
+  {
+   "cat": "TLPs",
+   "req": "B-11",
+   "q": "TLP step 5, Conduct Reconnaissance: what happens?",
+   "a": "A continual process to confirm or deny information supporting the tentative plan; personally observe the AO before execution.",
+   "w": [
+    "Supervise subordinates and inspect their personnel and equipment.",
+    "Conduct any movement directed by higher or needed to continue preparation or position the unit for execution.",
+    "Issue the best WARNO possible with the information at hand as soon as the initial assessment is done; update with more WARNOs."
+   ]
+  },
+  {
+   "cat": "TLPs",
+   "req": "B-11",
+   "q": "TLP step 6, Complete the Plan: what happens?",
+   "a": "Adjust the tentative plan to fill in specific details based on reconnaissance.",
+   "w": [
+    "Supervise subordinates and inspect their personnel and equipment.",
+    "Issue an OPORD verbally or in writing, supplemented with graphics and control measures, and check for understanding.",
+    "A continual process to confirm or deny information supporting the tentative plan; personally observe the AO before execution."
+   ]
+  },
+  {
+   "cat": "TLPs",
+   "req": "B-11",
+   "q": "TLP step 7, Issue the Complete Order: what happens?",
+   "a": "Issue an OPORD verbally or in writing, supplemented with graphics and control measures, and check for understanding.",
+   "w": [
+    "A continual process to confirm or deny information supporting the tentative plan; personally observe the AO before execution.",
+    "Conduct course of action (COA) analysis to develop a tentative plan.",
+    "Adjust the tentative plan to fill in specific details based on reconnaissance."
+   ]
+  },
+  {
+   "cat": "TLPs",
+   "req": "B-11",
+   "q": "TLP step 8, Supervise: what happens?",
+   "a": "Supervise subordinates and inspect their personnel and equipment.",
+   "w": [
+    "A continual process to confirm or deny information supporting the tentative plan; personally observe the AO before execution.",
+    "Conduct any movement directed by higher or needed to continue preparation or position the unit for execution.",
+    "Conduct course of action (COA) analysis to develop a tentative plan."
+   ]
+  },
+  {
+   "cat": "Required",
+   "req": "B-1",
+   "q": "By when must you recite each required knowledge item verbatim?",
+   "a": "By the suspense the Platoon Trainers set",
+   "w": [
+    "By the end of Phase I",
+    "By the end of week one",
+    "Before Senior Status"
+   ]
+  },
+  {
+   "cat": "Required",
+   "req": "B-24",
+   "q": "When the Alma Mater is recited, what must every OC who hears it do?",
+   "a": "Come to attention and recite/sing in unison",
+   "w": [
+    "Stand at parade rest",
+    "Render a hand salute",
+    "Continue moving and sing"
+   ]
+  },
+  {
+   "cat": "Required",
+   "req": "B-21",
+   "q": "Source of Schofield's Definition of Discipline?",
+   "a": "MG John M. Schofield's graduation address to the West Point Class of 1879, August 11, 1879",
+   "w": [
+    "GEN George C. Marshall, 1941",
+    "ADP 6-22",
+    "FM 7-21.13"
+   ]
+  },
+  {
+   "cat": "Required",
+   "req": "B-2",
+   "q": "Reference for the General Orders?",
+   "a": "FM 7-21.13 The Soldier's Guide, Ch 5, Para 5-124",
+   "w": [
+    "ADP 6-22",
+    "TC 3-21.5",
+    "AR 600-20"
+   ]
+  },
+  {
+   "cat": "Required",
+   "req": "B-2",
+   "q": "General Orders: report violations, emergencies and anything not covered to whom?",
+   "a": "The Commander of the Relief",
+   "w": [
+    "The Sergeant of the Guard",
+    "The Officer of the Day",
+    "The Company Commander"
+   ]
+  },
+  {
+   "cat": "Required",
+   "req": "B-2",
+   "q": "General Order #1: quit your post only when?",
+   "a": "Properly relieved",
+   "w": [
+    "Ordered by any NCO",
+    "Your shift ends",
+    "The area is secure"
+   ]
+  },
+  {
+   "cat": "Required",
+   "req": "B-5",
+   "q": "ADP 6-22: leadership provides which three things?",
+   "a": "Purpose, direction, and motivation",
+   "w": [
+    "Purpose, vision, and motivation",
+    "Direction, discipline, and motivation",
+    "Purpose, direction, and discipline"
+   ]
+  },
+  {
+   "cat": "Required",
+   "req": "B-5",
+   "q": "ADP 6-22: leadership aims to accomplish the mission and what else?",
+   "a": "Improve the organization",
+   "w": [
+    "Develop subordinates",
+    "Take care of Soldiers",
+    "Build trust"
+   ]
+  },
+  {
+   "cat": "Required",
+   "req": "B-23",
+   "q": "Code of Conduct Article V: what four things are you required to give?",
+   "a": "Name, rank, service number and date of birth",
+   "w": [
+    "Name, rank, unit and date of birth",
+    "Name, rank and service number",
+    "Name, rank, SSN and unit"
+   ]
+  },
+  {
+   "cat": "Required",
+   "req": "B-23",
+   "q": "Code of Conduct: which article says \"I will never surrender of my own free will\"?",
+   "a": "Article II",
+   "w": [
+    "Article I",
+    "Article III",
+    "Article IV"
+   ]
+  },
+  {
+   "cat": "Required",
+   "req": "B-23",
+   "q": "Code of Conduct: which article covers keeping faith with fellow prisoners?",
+   "a": "Article IV",
+   "w": [
+    "Article III",
+    "Article V",
+    "Article II"
+   ]
+  },
+  {
+   "cat": "Required",
+   "req": "B-13",
+   "q": "OACOK: what does the K stand for?",
+   "a": "Key terrain",
+   "w": [
+    "Known points",
+    "Kill zone",
+    "Key leaders"
+   ]
+  },
+  {
+   "cat": "Tactical",
+   "req": "B-18",
+   "q": "MEDEVAC precedence: URGENT/SURGICAL means evacuate within?",
+   "a": "2 hours",
+   "w": [
+    "1 hour",
+    "4 hours",
+    "24 hours"
+   ]
+  },
+  {
+   "cat": "Tactical",
+   "req": "B-18",
+   "q": "9-Line, Line 8 \"E\" means?",
+   "a": "Enemy prisoner of war (EPW)",
+   "w": [
+    "Non-US civilian",
+    "US civilian",
+    "Non-US military"
+   ]
+  },
+  {
+   "cat": "Tactical",
+   "req": "B-18",
+   "q": "9-Line, Line 5: how are patients by type reported?",
+   "a": "L + # (litter), A + # (ambulatory)",
+   "w": [
+    "By precedence A–E",
+    "By nationality",
+    "U + # (urgent)"
+   ]
+  },
+  {
+   "cat": "Required",
+   "req": "B-14",
+   "q": "In your SOP's diagram, what is at the center of the warfighting functions?",
+   "a": "Mission Command",
+   "w": [
+    "Leadership",
+    "Fires",
+    "Intelligence"
+   ]
+  },
+  {
+   "cat": "Required",
+   "req": "B-14",
+   "q": "Elements of combat power: what two surround the warfighting functions?",
+   "a": "Leadership and Information",
+   "w": [
+    "Mission and Intent",
+    "Leadership and Discipline",
+    "Information and Intelligence"
+   ]
+  },
+  {
+   "cat": "Required",
+   "req": "B-12",
+   "q": "MDMP: after which steps is a WARNO issued?",
+   "a": "Receipt of Mission, Mission Analysis, and COA Approval",
+   "w": [
+    "Every step",
+    "Only after Orders Production",
+    "Mission Analysis and COA Comparison"
+   ]
+  },
+  {
+   "cat": "Required",
+   "req": "B-12",
+   "q": "MDMP step 5, COA Comparison, produces what?",
+   "a": "Decision Matrix",
+   "w": [
+    "War-game results",
+    "OPLAN/OPORD",
+    "Approved COA"
+   ]
+  },
+  {
+   "cat": "Required",
+   "req": "B-15",
+   "q": "Hand mils: one finger width?",
+   "a": "30 mils",
+   "w": [
+    "10 mils",
+    "50 mils",
+    "70 mils"
+   ]
+  },
+  {
+   "cat": "Required",
+   "req": "B-15",
+   "q": "Hand mils: three fingers?",
+   "a": "100 mils",
+   "w": [
+    "70 mils",
+    "125 mils",
+    "150 mils"
+   ]
+  },
+  {
+   "cat": "Required",
+   "req": "B-15",
+   "q": "Hand mils: closed fist?",
+   "a": "180 mils",
+   "w": [
+    "125 mils",
+    "200 mils",
+    "300 mils"
+   ]
+  },
+  {
+   "cat": "Required",
+   "req": "B-15",
+   "q": "Hand mils: spread hand (thumb to pinky)?",
+   "a": "300 mils",
+   "w": [
+    "180 mils",
+    "250 mils",
+    "400 mils"
+   ]
+  },
+  {
+   "cat": "Required",
+   "req": "B-7",
+   "q": "Class VI supply?",
+   "a": "Sundry",
+   "w": [
+    "Medical",
+    "Barrier material",
+    "Expendables"
+   ]
+  },
+  {
+   "cat": "Required",
+   "req": "B-7",
+   "q": "Class II supply?",
+   "a": "Expendables",
+   "w": [
+    "Rations",
+    "Sundry",
+    "Repair parts"
+   ]
+  },
+  {
+   "cat": "Required",
+   "req": "B-7",
+   "q": "Class IX supply?",
+   "a": "Repair parts",
+   "w": [
+    "Major end items",
+    "Medical",
+    "POL"
+   ]
+  },
+  {
+   "cat": "Required",
+   "req": "B-6",
+   "q": "OPORD paragraph 2, Mission, covers?",
+   "a": "Who, What, When, Where, Why",
+   "w": [
+    "Task and purpose only",
+    "Leader's intent and concept",
+    "Terrain and weather"
+   ]
+  }
+ ],
+ "plan": [
+  {
+   "t": "Foundations",
+   "ids": [
+    "go",
+    "honor",
+    "lead",
+    "L-chain",
+    "alma"
+   ],
+   "note": "Short items: build early wins and get the method down."
+  },
+  {
+   "t": "Soldier's Creed + TLPs",
+   "ids": [
+    "creed",
+    "L-tlp",
+    "L-risk",
+    "L-patrol"
+   ]
+  },
+  {
+   "t": "Code of Conduct",
+   "ids": [
+    "coc",
+    "L-mett",
+    "L-oacok",
+    "L-oe"
+   ],
+   "note": "Learn the Code of Conduct as a story: I who you are, II don't surrender, III if captured resist and escape, IV in the camp keep faith, V under questioning give only 4 things, VI never forget."
+  },
+  {
+   "t": "Marshall + supply + WFF",
+   "ids": [
+    "marshall",
+    "L-staff",
+    "L-supply",
+    "L-wff"
+   ]
+  },
+  {
+   "t": "Army Song + 9-line + MDMP",
+   "ids": [
+    "song",
+    "L-medevac",
+    "L-mdmp"
+   ]
+  },
+  {
+   "t": "Schofield (part 1) + call for fire",
+   "ids": [
+    "schofield",
+    "L-cff",
+    "L-opord"
+   ],
+   "note": "Schofield is the longest item. Today, get lines 1–3 with the Build-up mode."
+  },
+  {
+   "t": "Schofield (full) + OPORD outline",
+   "ids": [
+    "schofield",
+    "opordx"
+   ],
+   "note": "Finish Schofield's last two lines, then the detailed OPORD outline."
+  },
+  {
+   "t": "Mock boards",
+   "ids": [],
+   "note": "Two or three full mock boards (10 calls each). Re-learn anything you blank on."
+  },
+  {
+   "t": "Final polish",
+   "ids": [],
+   "note": "One mock board in the morning, light review of weak items, early night. Sleep locks it in."
+  }
+ ]
+}
