@@ -36,7 +36,7 @@ let cleanup = null;
 function go(v, ...args) {
   if (cleanup) { cleanup(); cleanup = null; }
   document.querySelectorAll("#nav button").forEach(b => b.classList.toggle("on", b.dataset.v === v));
-  ({ plan, recite, board, cards, order, drill, drive })[v](...args);
+  ({ plan, recite, board, cards, order, drill, drive, kit })[v](...args);
   window.scrollTo(0, 0);
 }
 $("#nav").onclick = e => { if (e.target.dataset.v) go(e.target.dataset.v); };
@@ -1134,6 +1134,96 @@ function driveRun(ids, cfg) {
 }
 
 
+// ---------- KIT (checklists: packing lists, room and locker standards) ----------
+// Ticks are keyed by the item's own words, not its position, so re-ordering a
+// list or inserting an item never silently moves somebody's ticks.
+const ckKey = (lid, t) => lid + "|" + t.toLowerCase().replace(/[^a-z0-9]+/g, "").slice(0, 48);
+const ckAll = () => (S.checks = S.checks || {});
+const ckOn = (lid, t) => !!ckAll()[ckKey(lid, t)];
+function ckCount(l) {
+  let done = 0, n = 0;
+  l.groups.forEach(g => g.items.forEach(i => { n++; if (ckOn(l.id, i.t)) done++; }));
+  return [done, n];
+}
+
+function kit(listId) {
+  const all = OCS.checklists || [];
+  if (!all.length) {
+    app.innerHTML = `<div class="card"><p class="muted">This course has no checklists yet.</p></div>`;
+    return;
+  }
+  const l = all.find(x => x.id === listId);
+  return l ? kitList(l) : kitIndex(all);
+}
+
+function kitIndex(all) {
+  app.innerHTML = `
+    <h2>Checklists</h2>
+    <p class="muted">Tick as you go. Progress is saved in this browser.</p>
+    ${all.map(l => {
+      const [d, n] = ckCount(l);
+      return `<button class="item" data-kit="${esc(l.id)}">
+        <span class="dot ${d === 0 ? "" : d === n ? "solid" : "learning"}"></span>
+        <span class="grow">${esc(l.title)} <small>· ${d} of ${n}</small></span>
+        <span class="tag">${esc(l.src || "")}</span></button>`;
+    }).join("")}`;
+  app.querySelectorAll("[data-kit]").forEach(b => b.onclick = () => go("kit", b.dataset.kit));
+}
+
+function kitList(l) {
+  const draw = () => {
+    const [d, n] = ckCount(l);
+    app.innerHTML = `
+      <div class="row" style="justify-content:space-between;align-items:baseline">
+        <h2 style="margin:0">${esc(l.title)}</h2>
+        <span class="tag">${esc(l.src || "")}</span>
+      </div>
+      ${l.note ? `<p class="muted">${esc(l.note)}</p>` : ""}
+      <div class="card">
+        <div class="row" style="justify-content:space-between">
+          <b>${d} of ${n}</b>
+          <span class="muted">${n - d} to go</span>
+        </div>
+        <div class="bar"><span style="width:${n ? Math.round(d / n * 100) : 0}%"></span></div>
+      </div>
+      ${l.groups.map(g => `
+        <div class="card">
+          <div class="gname">${esc(g.name)}</div>
+          ${g.items.map(i => `
+            <label class="ck${ckOn(l.id, i.t) ? " on" : ""}">
+              <input type="checkbox" data-t="${esc(i.t)}"${ckOn(l.id, i.t) ? " checked" : ""}>
+              <span class="grow">${i.q ? `<b class="qty">${esc(i.q)}</b> ` : ""}${esc(i.t)}${
+                i.n ? `<small class="note">${esc(i.n)}</small>` : ""}</span>
+            </label>`).join("")}
+        </div>`).join("")}
+      <div class="row">
+        <button class="btn ghost" id="kback">All checklists</button>
+        <button class="btn ghost" id="kclear">Clear ticks</button>
+      </div>`;
+
+    app.querySelectorAll(".ck input").forEach(cb => cb.onchange = () => {
+      const k = ckKey(l.id, cb.dataset.t);
+      if (cb.checked) ckAll()[k] = 1; else delete ckAll()[k];
+      save();
+      cb.parentElement.classList.toggle("on", cb.checked);
+      const [dd, nn] = ckCount(l);
+      const b = app.querySelector(".card b");
+      if (b) b.textContent = `${dd} of ${nn}`;
+      const g = app.querySelector(".card .muted");
+      if (g) g.textContent = `${nn - dd} to go`;
+      const bar = app.querySelector(".bar span");
+      if (bar) bar.style.width = (nn ? Math.round(dd / nn * 100) : 0) + "%";
+    });
+    $("#kback").onclick = () => go("kit");
+    $("#kclear").onclick = () => {
+      if (!confirm(`Clear every tick on "${l.title}"?`)) return;
+      l.groups.forEach(g => g.items.forEach(i => { delete ckAll()[ckKey(l.id, i.t)]; }));
+      save(); draw();
+    };
+  };
+  draw();
+}
+
 // ---------- the site: course catalog, routing, backup ----------
 const STORE = "course-prep:";
 const LEGACY = "ocs-sop-study-v1";
@@ -1141,10 +1231,13 @@ const PACKS = {};
 let SITE = { name: "Course Prep", tagline: "" }, CATALOG = [];
 
 const VIEWS = [["plan", "Plan"], ["recite", "Learn"], ["board", "Board"],
-  ["cards", "Cards"], ["order", "Order"], ["drill", "Drill"], ["drive", "Drive"]];
+  ["cards", "Cards"], ["order", "Order"], ["drill", "Drill"], ["drive", "Drive"],
+  ["kit", "Kit"]];
 
 function renderNav(on) {
-  $("#nav").innerHTML = on ? VIEWS.map(([v, l]) => `<button data-v="${v}">${l}</button>`).join("") : "";
+  const has = v => v !== "kit" || (OCS && (OCS.checklists || []).length);
+  $("#nav").innerHTML = on ? VIEWS.filter(([v]) => has(v))
+    .map(([v, l]) => `<button data-v="${v}">${l}</button>`).join("") : "";
   const cn = $("#cname");
   if (cn) { cn.hidden = !on; cn.textContent = on ? (OCS.short || OCS.title || "") : ""; }
 }

@@ -46,6 +46,16 @@ select,input[type=date]{background:var(--panel2);color:var(--text);border:1px so
 .tag.rk{color:var(--accent-ink);background:var(--accent);border-color:var(--accent);font-weight:800}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;background:var(--line);flex:none}
 .dot.learning{background:var(--warn)}.dot.solid{background:var(--good)}
+.gname{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.ck{display:flex;align-items:flex-start;gap:10px;padding:7px 4px;border-top:1px solid var(--line);cursor:pointer;line-height:1.35}
+.ck:first-of-type{border-top:0}
+.ck input{margin:2px 0 0;width:17px;height:17px;flex:none;accent-color:var(--accent)}
+.ck.on .grow{color:var(--muted);text-decoration:line-through}
+.ck.on .qty{text-decoration:line-through}
+.qty{color:var(--accent-ink);background:var(--accent);border-radius:4px;padding:0 5px;font-size:12px;white-space:nowrap}
+.ck .note{display:block;color:var(--warn);font-size:12px;margin-top:2px;text-decoration:none}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:8px}
+.bar span{display:block;height:100%;background:var(--good);transition:width .15s}
 .items{display:flex;flex-direction:column;gap:6px;margin-top:8px}
 .item{display:flex;align-items:center;gap:8px;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px 10px;cursor:pointer;color:var(--text);font:inherit;text-align:left;width:100%}
 .item:hover{border-color:var(--accent)}

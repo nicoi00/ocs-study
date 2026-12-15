@@ -2618,5 +2618,1007 @@
    "ids": [],
    "note": "One mock board in the morning, light review of weak items, early night. Sleep locks it in."
   }
+ ],
+ "checklists": [
+  {
+   "id": "pack-winter",
+   "title": "Packing list — Winter Accelerated",
+   "src": "Appendix I",
+   "kind": "packing",
+   "note": "Minimum quantities. Accelerated program, winter. Check the current list with your cadre before you pack — editions change.",
+   "groups": [
+    {
+     "name": "HOME STATE S-1/ADMIN ISSUED ITEMS",
+     "items": [
+      {
+       "t": "Identification Card, Military",
+       "q": "1-each",
+       "n": "Must be valid through course end date"
+      },
+      {
+       "t": "Dog tags, Personnel ID w/chain",
+       "q": "1-pair"
+      },
+      {
+       "t": "Drivers license (MIL / CIV)",
+       "q": "1-pair"
+      },
+      {
+       "t": "Orders, Annual Training",
+       "q": "5-each"
+      }
+     ]
+    },
+    {
+     "name": "ISSUED CLOTHING",
+     "items": [
+      {
+       "t": "Belt, Trousers",
+       "q": "2-each"
+      },
+      {
+       "t": "Boots, Coyote (OCP)",
+       "q": "2-each"
+      },
+      {
+       "t": "Cap, OCP",
+       "q": "2-each",
+       "n": "NAME TAPE MAY BE SEWN-ON"
+      },
+      {
+       "t": "Coat, Cold Weather, or Jacket, Gortex",
+       "q": "1-each"
+      },
+      {
+       "t": "Jacket, Wet Weather or Gore-Tex",
+       "q": "1-each"
+      },
+      {
+       "t": "Trousers, Wet Weather or Gore-Tex",
+       "q": "1-each"
+      },
+      {
+       "t": "Gloves, Shell, Black leather w/inserts",
+       "q": "1-pair"
+      },
+      {
+       "t": "Top, OCP w/Velcro name tapes",
+       "q": "4-each",
+       "n": "NAME TAPE MAY BE SEWN-ON"
+      },
+      {
+       "t": "Trousers, OCP",
+       "q": "4-pair"
+      },
+      {
+       "t": "Undershirt, OCP Coyote",
+       "q": "10-each"
+      },
+      {
+       "t": "Jacket, APFU",
+       "q": "1-each"
+      },
+      {
+       "t": "Pants, APFU",
+       "q": "1-each"
+      },
+      {
+       "t": "Shirt, Long Sleeve, APFU",
+       "q": "3-each"
+      },
+      {
+       "t": "Shirt, Short Sleeve, APFU",
+       "q": "2-each"
+      },
+      {
+       "t": "Shorts, black, APFU",
+       "q": "3-each"
+      },
+      {
+       "t": "Socks, Wool, Boot (Green or Black)",
+       "q": "10-pair"
+      },
+      {
+       "t": "Handkerchiefs (brown or white)",
+       "q": "2-each"
+      },
+      {
+       "t": "Top, Underwear, Polypropylene or Black Silk",
+       "q": "2-each"
+      },
+      {
+       "t": "Bottom, Underwear, Polypropylene or Black Silk",
+       "q": "2-each"
+      }
+     ]
+    },
+    {
+     "name": "INDIVIDUAL EQUIPMENT",
+     "items": [
+      {
+       "t": "Bag, Duffel",
+       "q": "1-each",
+       "n": "2-DUFFEL BAGS MAXIMUM"
+      },
+      {
+       "t": "Bag, Sleeping MSS: Patrol w/waterproof Gore-Tex bivy cover",
+       "q": "1-each",
+       "n": "BRING COLD WEATHER PORTION"
+      },
+      {
+       "t": "Blanket, Wool",
+       "q": "1-each"
+      },
+      {
+       "t": "Bag, Laundry",
+       "q": "2-each"
+      },
+      {
+       "t": "Bag, Waterproof",
+       "q": "2-each"
+      },
+      {
+       "t": "Canteen, Water, Plastic (1-qt)",
+       "q": "2-each"
+      },
+      {
+       "t": "Grenade Pouch",
+       "q": "1-each"
+      },
+      {
+       "t": "M-4/M16 Ammo Pouch – 2 mag",
+       "q": "2-each"
+      },
+      {
+       "t": "Compass, Lensatic w/case & lanyard (FUNCTIONAL)",
+       "q": "1-each"
+      },
+      {
+       "t": "MOLLE – 1 qt Canteen Cover",
+       "q": "2-each"
+      },
+      {
+       "t": "Entrenching Tool w/Carrier",
+       "q": "1-each"
+      },
+      {
+       "t": "Flashlight (w/all lenses & batteries)",
+       "q": "1-each"
+      },
+      {
+       "t": "Helmet, ACH",
+       "q": "1-each"
+      },
+      {
+       "t": "Poncho (military)",
+       "q": "1-each"
+      },
+      {
+       "t": "Reflective Belt, PT, yellow",
+       "q": "1-each"
+      },
+      {
+       "t": "Liner, Poncho",
+       "q": "1-each"
+      },
+      {
+       "t": "Mat, Sleeping",
+       "q": "1-each"
+      },
+      {
+       "t": "Tent, Scorpion Individual Shelter",
+       "q": "1-each"
+      },
+      {
+       "t": "Ruck, MOLLE, large w/frame w/2- Sustainment Pouches",
+       "q": "1-each"
+      },
+      {
+       "t": "Fighting Load Carrier (FLC) or Tactical Assault Panel (TAP)",
+       "q": "1-each"
+      },
+      {
+       "t": "FLC Set Assault Pack",
+       "q": "1-each"
+      },
+      {
+       "t": "Clear Safety Goggles/Ballistic Glasses",
+       "q": "1-each"
+      }
+     ]
+    },
+    {
+     "name": "HOME STATE ISSUED ITEMS",
+     "items": [
+      {
+       "t": "Bee sting allergy kit (prescription)",
+       "q": "1-each"
+      },
+      {
+       "t": "Bag, ZipLock, Plastic (12x12)",
+       "q": "5-each"
+      },
+      {
+       "t": "Bag, Ziplock, Plastic (8x8)",
+       "q": "5-each"
+      },
+      {
+       "t": "Bag, Ziplock, Plastic (6x6)",
+       "q": "5-each"
+      },
+      {
+       "t": "Plug, Ear w/case",
+       "q": "1-pair"
+      },
+      {
+       "t": "Pen, Black, ball point",
+       "q": "10-each"
+      },
+      {
+       "t": "Marker, Sharpie, fine point, black",
+       "q": "3-each"
+      },
+      {
+       "t": "Highlighters",
+       "q": "5-each"
+      },
+      {
+       "t": "Ruler, 12 inch",
+       "q": "1-each"
+      },
+      {
+       "t": "Sewing Kit",
+       "q": "1-each"
+      },
+      {
+       "t": "Notebook, Steno Type *8.5-in x 11-in – white",
+       "q": "3-each"
+      },
+      {
+       "t": "Book, Memo, 3.5-in x 4.5-in",
+       "q": "5-each"
+      },
+      {
+       "t": "Index Cards, 3-in x 5-in, white, 100-per pack",
+       "q": "3-packs"
+      },
+      {
+       "t": "Pens, Alcohol, super fine, red, blue, black, green",
+       "q": "1-set"
+      },
+      {
+       "t": "Pen, cleaning (alcohol)",
+       "q": "2-each"
+      },
+      {
+       "t": "Pencil, Mechanical",
+       "q": "5-each"
+      },
+      {
+       "t": "Coordinate Scale & Protractor",
+       "q": "3-each",
+       "n": "Laser Cut"
+      },
+      {
+       "t": "Camouflage Compacter Stick or Compact",
+       "q": "1-each"
+      },
+      {
+       "t": "Calamine Lotion",
+       "q": "1-each"
+      },
+      {
+       "t": "Chigg Away",
+       "q": "1-each"
+      },
+      {
+       "t": "Foot Powder",
+       "q": "1-each"
+      },
+      {
+       "t": "Insect Repellant",
+       "q": "2-each"
+      },
+      {
+       "t": "Chapstick",
+       "q": "3-each"
+      },
+      {
+       "t": "Sunscreen SPF 30-50, 4 oz",
+       "q": "1-each"
+      },
+      {
+       "t": "Camelbak (OCP, Tan or Green)",
+       "q": "1-each"
+      },
+      {
+       "t": "Whistle, Plastic, Black or Dark Green",
+       "q": "1-each"
+      },
+      {
+       "t": "Athletic Supporter (male) w/cup",
+       "q": "1-each",
+       "n": "Optional"
+      },
+      {
+       "t": "Brassiere, Athletic/Sports Type (female)",
+       "q": "5-each"
+      },
+      {
+       "t": "Shoes, Running (conservative in color)",
+       "q": "1-pair",
+       "n": "Must lace-up – NO 5- FINGER SHOES"
+      },
+      {
+       "t": "Shoes, Shower (conservative in color)",
+       "q": "1-pair",
+       "n": "NO BRIGHT COLORS"
+      }
+     ]
+    },
+    {
+     "name": "COMMON ITEMS",
+     "items": [
+      {
+       "t": "Laces, Combat Boots (spares)",
+       "q": "2-pair"
+      },
+      {
+       "t": "Socks, Black, Running (no logos or stripes, length IAW AR 670-1)",
+       "q": "5-pair"
+      },
+      {
+       "t": "Tabs, Blousing (Velcro)",
+       "q": "2-each"
+      },
+      {
+       "t": "Bath Towel, Brown or Black ONLY",
+       "q": "3-each"
+      },
+      {
+       "t": "Toilet Articles (as required): toothbrush, toothbrush case, toothpaste, soap dish, shampoo, body wash or bar soap, shaving gear, compact mirror, comb and/or brush, feminine hygiene products, dental floss, mouthwash, antiperspirant)",
+       "q": "1-kit",
+       "n": "ALL TOILETRIES ARE TO BE UNSCENTED ALCOHOL-FREE MOUTHWASH"
+      },
+      {
+       "t": "Laundry Detergent (liquid, powder or pods)",
+       "q": "1-each"
+      },
+      {
+       "t": "Bungee Cord, Black or Dark Green",
+       "q": "4-each"
+      },
+      {
+       "t": "Wash Cloth or Shower Cloth",
+       "q": "4-each"
+      },
+      {
+       "t": "Underwear, White, Black Brown or Coyote – BOTH MALE AND FEMALE",
+       "q": "10-each"
+      },
+      {
+       "t": "Padlock, COMBINATION (SERVICEABLE, must fit on duffle bag)",
+       "q": "3-each"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pack-summer",
+   "title": "Packing list — Summer Accelerated",
+   "src": "Appendix I",
+   "kind": "packing",
+   "note": "Minimum quantities. Accelerated program, summer. Check the current list with your cadre before you pack — editions change.",
+   "groups": [
+    {
+     "name": "HOME STATE S-1/ADMIN ISSUED ITEMS",
+     "items": [
+      {
+       "t": "Identification Card, Military",
+       "q": "1-each",
+       "n": "Must be valid through course end date"
+      },
+      {
+       "t": "Dog tags, Personnel ID w/chain",
+       "q": "1-pair"
+      },
+      {
+       "t": "Drivers license (MIL / CIV)",
+       "q": "1-pair"
+      },
+      {
+       "t": "Orders, Annual Training",
+       "q": "5-each"
+      }
+     ]
+    },
+    {
+     "name": "ISSUED CLOTHING",
+     "items": [
+      {
+       "t": "Belt, Trousers",
+       "q": "2-each"
+      },
+      {
+       "t": "Boots, Coyote (OCP)",
+       "q": "2-each"
+      },
+      {
+       "t": "Cap, OCP",
+       "q": "2-each",
+       "n": "NAME TAPE MAY BE SEWN-ON"
+      },
+      {
+       "t": "Jacket, Wet Weather or Gore-Tex",
+       "q": "1-each"
+      },
+      {
+       "t": "Trousers, Wet Weather or Gore-Tex",
+       "q": "1-each"
+      },
+      {
+       "t": "Gloves, Shell, Black leather w/inserts",
+       "q": "1-pair"
+      },
+      {
+       "t": "Top, OCP w/Velcro name tapes",
+       "q": "4-each",
+       "n": "NAME TAPE MAY BE SEWN-ON"
+      },
+      {
+       "t": "Trousers, OCP",
+       "q": "4-pair"
+      },
+      {
+       "t": "Undershirt, OCP Coyote",
+       "q": "10-each"
+      },
+      {
+       "t": "Jacket, APFU",
+       "q": "1-each"
+      },
+      {
+       "t": "Pants, APFU",
+       "q": "1-each"
+      },
+      {
+       "t": "Shirt, Short Sleeve, APFU",
+       "q": "3-each"
+      },
+      {
+       "t": "Shorts, black, APFU",
+       "q": "3-each"
+      },
+      {
+       "t": "Socks, Wool, Boot (Green or Black)",
+       "q": "10-pair"
+      },
+      {
+       "t": "Handkerchiefs (brown or white)",
+       "q": "2-each"
+      }
+     ]
+    },
+    {
+     "name": "INDIVIDUAL EQUIPMENT",
+     "items": [
+      {
+       "t": "Bag, Duffel",
+       "q": "1-each"
+      },
+      {
+       "t": "Bag, Sleeping MSS: Patrol w/waterproof Gore-Tex bivy cover",
+       "q": "1-each"
+      },
+      {
+       "t": "Blanket, Wool",
+       "q": "1-each"
+      },
+      {
+       "t": "Bag, Laundry",
+       "q": "2-each"
+      },
+      {
+       "t": "Bag, Waterproof",
+       "q": "2-each"
+      },
+      {
+       "t": "Canteen, Water, Plastic (1-qt)",
+       "q": "2-each"
+      },
+      {
+       "t": "Grenade Pouch",
+       "q": "1-each"
+      },
+      {
+       "t": "M-4/M16 Ammo Pouch – 2 mag",
+       "q": "2-each"
+      },
+      {
+       "t": "Compass, Lensatic w/case & lanyard (FUNCTIONAL)",
+       "q": "1-each"
+      },
+      {
+       "t": "MOLLE – 1 qt Canteen Cover",
+       "q": "2-each"
+      },
+      {
+       "t": "Entrenching Tool w/Carrier",
+       "q": "1-each"
+      },
+      {
+       "t": "Flashlight (w/all lenses & batteries)",
+       "q": "1-each"
+      },
+      {
+       "t": "Helmet, ACH",
+       "q": "1-each"
+      },
+      {
+       "t": "Poncho (military)",
+       "q": "1-each"
+      },
+      {
+       "t": "Reflective Belt, PT, yellow",
+       "q": "1-each"
+      },
+      {
+       "t": "Liner, Poncho",
+       "q": "1-each"
+      },
+      {
+       "t": "Mat, Sleeping",
+       "q": "1-each"
+      },
+      {
+       "t": "Tent, Scorpion Individual Shelter",
+       "q": "1-each"
+      },
+      {
+       "t": "Ruck, MOLLE, large w/frame w/2- Sustainment Pouches",
+       "q": "1-each"
+      },
+      {
+       "t": "Fighting Load Carrier (FLC) or Tactical Assault Panel (TAP)",
+       "q": "1-each"
+      },
+      {
+       "t": "FLC Set Assault Pack",
+       "q": "1-each"
+      },
+      {
+       "t": "Clear Safety Goggles/Ballistic Glasses",
+       "q": "1-each"
+      }
+     ]
+    },
+    {
+     "name": "HOME STATE ISSUED ITEMS",
+     "items": [
+      {
+       "t": "Bee sting allergy kit (prescription)",
+       "q": "1-each"
+      },
+      {
+       "t": "Bag, ZipLock, Plastic (12x12)",
+       "q": "5-each"
+      },
+      {
+       "t": "Bag, Ziplock, Plastic (8x8)",
+       "q": "5-each"
+      },
+      {
+       "t": "Bag, Ziplock, Plastic (6x6)",
+       "q": "5-each"
+      },
+      {
+       "t": "Plug, Ear w/case",
+       "q": "1-pair"
+      },
+      {
+       "t": "Pen, Black, ball point",
+       "q": "10-each"
+      },
+      {
+       "t": "Marker, Sharpie, fine point, black",
+       "q": "3-each"
+      },
+      {
+       "t": "Highlighters",
+       "q": "5-each"
+      },
+      {
+       "t": "Ruler, 12 inch",
+       "q": "1-each"
+      },
+      {
+       "t": "Sewing Kit",
+       "q": "1-each"
+      },
+      {
+       "t": "Notebook, Steno Type *8.5-in x 11-in – white",
+       "q": "3-each"
+      },
+      {
+       "t": "Book, Memo, 3.5-in x 4.5-in",
+       "q": "5-each"
+      },
+      {
+       "t": "Index Cards, 3-in x 5-in, white, 100-per pack",
+       "q": "3-packs"
+      },
+      {
+       "t": "Pens, Alcohol, super fine, red, blue, black, green",
+       "q": "1-set"
+      },
+      {
+       "t": "Pen, cleaning (alcohol)",
+       "q": "2-each"
+      },
+      {
+       "t": "Pencil, Mechanical",
+       "q": "5-each"
+      },
+      {
+       "t": "Coordinate Scale & Protractor",
+       "q": "3-each",
+       "n": "Laser Cut"
+      },
+      {
+       "t": "Camouflage Compacter Stick or Compact",
+       "q": "1-each"
+      },
+      {
+       "t": "Calamine Lotion",
+       "q": "1-each"
+      },
+      {
+       "t": "Chigg Away",
+       "q": "1-each"
+      },
+      {
+       "t": "Foot Powder",
+       "q": "1-each"
+      },
+      {
+       "t": "Insect Repellant",
+       "q": "2-each"
+      },
+      {
+       "t": "Chapstick",
+       "q": "3-each"
+      },
+      {
+       "t": "Sunscreen SPF 30-50, 4 oz",
+       "q": "1-each"
+      },
+      {
+       "t": "Camelbak (OCP, Tan or Green)",
+       "q": "1-each"
+      },
+      {
+       "t": "Whistle, Plastic, Black or Dark Green",
+       "q": "1-each"
+      },
+      {
+       "t": "Athletic Supporter (male) w/cup",
+       "q": "1-each",
+       "n": "Optional"
+      },
+      {
+       "t": "Brassiere, Athletic/Sports Type (female)",
+       "q": "5-each"
+      },
+      {
+       "t": "Shoes, Running (conservative in color)",
+       "q": "1-pair",
+       "n": "Must lace-up – NO 5- FINGER SHOES"
+      },
+      {
+       "t": "Shoes, Shower (conservative in color)",
+       "q": "1-pair",
+       "n": "NO BRIGHT COLORS"
+      }
+     ]
+    },
+    {
+     "name": "COMMON ITEMS",
+     "items": [
+      {
+       "t": "Laces, Combat Boots (spares)",
+       "q": "2-pair"
+      },
+      {
+       "t": "Socks, Black, Running (no logos or stripes, length IAW AR 670-1)",
+       "q": "5-pair"
+      },
+      {
+       "t": "Tabs, Blousing (Velcro)",
+       "q": "2-each"
+      },
+      {
+       "t": "Bath Towel, Brown or Black ONLY",
+       "q": "3-each"
+      },
+      {
+       "t": "Toilet Articles (as required): toothbrush, toothbrush case, toothpaste, soap dish, shampoo, body wash or bar soap, shaving gear, compact mirror, comb and/or brush, feminine hygiene products, dental floss, mouthwash, antiperspirant)",
+       "q": "1-kit",
+       "n": "ALL TOILETRIES ARE TO BE UNSCENTED ALCOHOL-FREE MOUTHWASH"
+      },
+      {
+       "t": "Laundry Detergent (liquid, powder or pods)",
+       "q": "1-each"
+      },
+      {
+       "t": "Bungee Cord, Black or Dark Green",
+       "q": "4-each"
+      },
+      {
+       "t": "Wash Cloth or Shower Cloth",
+       "q": "4-each"
+      },
+      {
+       "t": "Underwear, White, Black Brown or Coyote",
+       "q": "10-each"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "room",
+   "title": "Room and wall locker",
+   "src": "Appendix D",
+   "kind": "standard",
+   "note": "Company cadre may direct specific room set-up, displays and labeling. Where they do, theirs wins.",
+   "groups": [
+    {
+     "name": "Before anything is displayed",
+     "items": [
+      {
+       "t": "Every item brought to OCS is clean, clearly labeled and in working condition"
+      },
+      {
+       "t": "Nothing is placed on the walls — you are not authorized to"
+      },
+      {
+       "t": "The room is inspection ready at all times; displays are not static"
+      },
+      {
+       "t": "Display items are things you actually use every day, not props"
+      },
+      {
+       "t": "Room is dust free: clean floors, mirrors, sinks, toilets and showers"
+      },
+      {
+       "t": "Every displayed item is clean and serviceable — shoes clean of dirt"
+      },
+      {
+       "t": "Personal item drawers are neat, not stuffed"
+      },
+      {
+       "t": "Civilian clothes, extra uniform items and snivel gear are in a suitcase or container, locked and secured"
+      },
+      {
+       "t": "An inventory sheet for stored items has been turned in to the Platoon Trainer"
+      },
+      {
+       "t": "Burned out bulbs and broken equipment go to the student S4 for a work order"
+      }
+     ]
+    },
+    {
+     "name": "Personal and hygiene drawer",
+     "items": [
+      {
+       "t": "Personal drawer is locked during inspection and whenever unattended"
+      },
+      {
+       "t": "Hygiene drawer bottom is lined with a towel"
+      },
+      {
+       "t": "One additional white or brown towel is rolled and placed per the diagram"
+      },
+      {
+       "t": "Shower/shaving kit is black, clean and closed, zipper tongue to the front of the drawer"
+      },
+      {
+       "t": "Belt is rolled and pinned, centered, roll clockwise, buckle on the left"
+      }
+     ]
+    },
+    {
+     "name": "Clothing drawer",
+     "items": [
+      {
+       "t": "Drawer bottom is lined with a towel"
+      },
+      {
+       "t": "3 pair issue socks, black or green, rolled individually, smiles down"
+      },
+      {
+       "t": "2 pair black socks, rolled individually, smiles down"
+      },
+      {
+       "t": "4 sand or coyote T-shirts"
+      },
+      {
+       "t": "2 pair underwear — white, black, brown, sand or coyote"
+      },
+      {
+       "t": "1 PT shirt, rolled the same as the T-shirts"
+      },
+      {
+       "t": "1 pair PT shorts, rolled the same as the shirt"
+      },
+      {
+       "t": "Handkerchief folded per the illustration"
+      }
+     ]
+    },
+    {
+     "name": "Duffel bag",
+     "items": [
+      {
+       "t": "All field equipment and extra military items are stored in it unless displayed"
+      },
+      {
+       "t": "Civilian attire is stored in it as well"
+      },
+      {
+       "t": "Handle and pocket face out"
+      },
+      {
+       "t": "Top is folded, secured and locked"
+      }
+     ]
+    },
+    {
+     "name": "Hanging display (facing the open locker, from the right)",
+     "items": [
+      {
+       "t": "Field jacket or Gore-Tex jacket first"
+      },
+      {
+       "t": "OCPs, minimum one set, sleeves down, zipped and velcroed as if worn"
+      },
+      {
+       "t": "OCP legs folded to the right over the hanger, fly to the front, buttons secured"
+      },
+      {
+       "t": "Blouses face the center"
+      },
+      {
+       "t": "Cold weather APFU top and bottoms hang the same way as the OCPs"
+      },
+      {
+       "t": "Then long sleeve APFU shirt, then short sleeve APFU shirt"
+      },
+      {
+       "t": "Hangers spaced approximately 3 inches apart"
+      },
+      {
+       "t": "From the left: towel and washcloth, both folded in half-length, on a copper hanger"
+      },
+      {
+       "t": "Towel and washcloth open side to the rear, about 3 inches from the left wall"
+      }
+     ]
+    },
+    {
+     "name": "Top shelf (facing the open locker, from the right)",
+     "items": [
+      {
+       "t": "ACH with FLC, when not displayed with the field equipment"
+      },
+      {
+       "t": "Then OCP cap, then black fleece cap"
+      },
+      {
+       "t": "Glove shells with inserts below"
+      },
+      {
+       "t": "Everything flush to the front edge of the shelf"
+      },
+      {
+       "t": "Gloves and inserts palm-to-palm, thumbs against the side walls"
+      }
+     ]
+    },
+    {
+     "name": "Assault pack and manuals",
+     "items": [
+      {
+       "t": "All issued manuals and TMs stacked flush with the front left corner of the drawers"
+      },
+      {
+       "t": "Assault pack is empty"
+      },
+      {
+       "t": "Assault pack stands at the rear of the drawer, facing outward"
+      }
+     ]
+    },
+    {
+     "name": "Foot gear",
+     "items": [
+      {
+       "t": "One pair each of clean desert boots, running shoes and shower shoes"
+      },
+      {
+       "t": "Displayed in that order, starting with the boots next to the bed post"
+      },
+      {
+       "t": "Laces tied and tucked inside"
+      },
+      {
+       "t": "Both top and bottom bunks display at the end closest to the aisle"
+      },
+      {
+       "t": "The head of the bottom bunk is at the end closest to the wall locker"
+      }
+     ]
+    },
+    {
+     "name": "Field equipment and laundry bag",
+     "items": [
+      {
+       "t": "All displayed equipment is clean and serviceable"
+      },
+      {
+       "t": "Every potentially reflective surface is taped or painted"
+      },
+      {
+       "t": "Field equipment is displayed on the bunk per the figure"
+      },
+      {
+       "t": "Laundry bag is not full when on display, and never more than half full"
+      }
+     ]
+    },
+    {
+     "name": "Labeling",
+     "items": [
+      {
+       "t": "Footgear and ACH labels: 1 inch white cloth tape cut to 2 inches, fine tip black permanent marker"
+      },
+      {
+       "t": "Label reads your initials and the last four of your SSN"
+      },
+      {
+       "t": "Boots and low quarters, both right and left: inner right side just below the rim"
+      },
+      {
+       "t": "Running shoes are not labeled — the information is written on the shoe in that same spot"
+      },
+      {
+       "t": "Shower shoes are labeled on the heel"
+      },
+      {
+       "t": "ACH/MICH: centered on the inside back, just below the sweatband"
+      },
+      {
+       "t": "OCPs, field jacket, Gore-Tex, OCP caps and all APFU items: written across the top of the sewn-in tag"
+      },
+      {
+       "t": "If the tag is missing, a tape label goes where the tag would be"
+      },
+      {
+       "t": "If a garment has two tags, label the one in the collar or waistband"
+      },
+      {
+       "t": "Underwear, T-shirts and towels are labeled where it cannot be seen when worn or displayed"
+      },
+      {
+       "t": "Field gear: 2 by 4 inch piece of OD cloth tape (100 mile an hour tape), marked with black permanent marker"
+      },
+      {
+       "t": "Do not mark directly on your gear, except the entrenching tool and the laundry bag"
+      }
+     ]
+    }
+   ]
+  }
  ]
 }

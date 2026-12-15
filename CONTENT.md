@@ -108,6 +108,26 @@ a review or mock-board day. The plan's length sets the countdown.
 - **No DoD seals or unit crests** in the branding — separate statutes from
   copyright, and they imply endorsement.
 
+## Checklists
+
+A pack may carry a `checklists` array. Each entry becomes a tickable list in the Kit tab,
+which only appears for courses that have one:
+
+```json
+{ "id": "pack-winter", "title": "Packing list — Winter Accelerated",
+  "src": "Appendix I", "kind": "packing", "note": "shown under the title",
+  "groups": [ { "name": "ISSUED CLOTHING",
+                 "items": [ { "q": "10-pair", "t": "Socks, Wool, Boot", "n": "a warning" } ] } ] }
+```
+
+`q` (quantity) and `n` (note) are optional; `t` is the item. Ticks are keyed by the item’s
+own text rather than its position, so adding or re-ordering items never moves someone’s ticks.
+They are stored with the rest of that course’s progress, so the backup code carries them.
+
+Transcribe quantities from a source table with a geometry-aware extractor and check a rendered
+page before you trust it. A plain text dump of a multi-column table can slide the quantity
+column off its items, which looks plausible and is wrong.
+
 ## Working from a source document
 
 Put the document in `source/` — that folder is gitignored, and so are
