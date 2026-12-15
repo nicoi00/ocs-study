@@ -1,0 +1,97 @@
+{
+ "site": {
+  "name": "Course Prep",
+  "tagline": "Memorization and board practice for military courses, schools and selection tests"
+ },
+ "courses": [
+  {
+   "id": "ocs",
+   "title": "ARNG Officer Candidate School",
+   "short": "OCS",
+   "branch": "Army National Guard",
+   "kind": "Commissioning course",
+   "blurb": "Appendix B Required Knowledge, a 9-day plan, and a mock board.",
+   "ready": true
+  },
+  {
+   "id": "blc",
+   "title": "Basic Leader Course (BLC)",
+   "short": "BLC",
+   "branch": "Army",
+   "kind": "NCO school",
+   "ready": false
+  },
+  {
+   "id": "alc",
+   "title": "Advanced Leader Course (ALC)",
+   "short": "ALC",
+   "branch": "Army",
+   "kind": "NCO school",
+   "ready": false
+  },
+  {
+   "id": "slc",
+   "title": "Senior Leader Course (SLC)",
+   "short": "SLC",
+   "branch": "Army",
+   "kind": "NCO school",
+   "ready": false
+  },
+  {
+   "id": "promo",
+   "title": "Promotion / NCO board",
+   "short": "Board",
+   "branch": "Army",
+   "kind": "Board prep",
+   "ready": false
+  },
+  {
+   "id": "airassault",
+   "title": "Air Assault School",
+   "short": "Air Aslt",
+   "branch": "Army",
+   "kind": "School",
+   "ready": false
+  },
+  {
+   "id": "airborne",
+   "title": "Airborne School",
+   "short": "Airborne",
+   "branch": "Army",
+   "kind": "School",
+   "ready": false
+  },
+  {
+   "id": "bolc",
+   "title": "Basic Officer Leader Course (BOLC)",
+   "short": "BOLC",
+   "branch": "Army",
+   "kind": "Officer course",
+   "ready": false
+  },
+  {
+   "id": "asvab",
+   "title": "ASVAB practice",
+   "short": "ASVAB",
+   "branch": "Joint",
+   "kind": "Entrance test",
+   "ready": false
+  },
+  {
+   "id": "sift",
+   "title": "SIFT practice (Army aviation)",
+   "short": "SIFT",
+   "branch": "Army",
+   "kind": "Selection test",
+   "ready": false
+  },
+  {
+   "id": "afoqt",
+   "title": "AFOQT practice",
+   "short": "AFOQT",
+   "branch": "Air Force",
+   "kind": "Selection test",
+   "ready": false
+  }
+ ]
+}

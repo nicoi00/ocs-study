@@ -1,2 +1,9 @@
 .claude/
 .DS_Store
+
+# Source documents (SOPs, handbooks, pubs) stay local.
+# Many unit SOPs carry CUI/FOUO or a Distribution B-F statement: the study
+# content distilled from them can be public, the document itself cannot.
+source/
+*.pdf
+*.docx
