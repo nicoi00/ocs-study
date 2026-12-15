@@ -108,6 +108,28 @@ a review or mock-board day. The plan's length sets the countdown.
 - **No DoD seals or unit crests** in the branding — separate statutes from
   copyright, and they imply endorsement.
 
+## The home screen: a track, or a plan
+
+A pack carries one of two shapes, and the Plan tab picks whichever it finds.
+
+A `plan` is a countdown of numbered days to a date, which suits board prep.
+
+A `track` is stages of preparation, which suits getting ready to attend a course —
+nothing about it is due on one date:
+
+```json
+"track": { "title": "Getting ready for OCS", "sub": "…",
+  "stages": [ { "id": "before", "t": "Before you report", "why": "…",
+                "lists": ["pack-winter"], "cats": ["Fitness"], "items": "*" } ] }
+```
+
+`cats` are fact categories, `lists` are checklist ids, `items` is a list of recital or
+sequence ids (or `"*"` for all of them). A stage is done when every unit under it is:
+a card answered right twice running, an item board-ready, a checklist row ticked.
+
+A checklist may sit in more than one stage — the room list is both an arrival task and a
+daily standard. Each stage counts it, but the headline total counts every unit once.
+
 ## Checklists
 
 A pack may carry a `checklists` array. Each entry becomes a tickable list in the Kit tab,

@@ -13,7 +13,7 @@ const today = () => isoDay();
 // ---------- saved progress ----------
 // Course state: all of this is filled in by initCourse() once a pack loads.
 let OCS = null, KEY = "", S = {}, ITEMS = [], PLAN = [], ALL = [], CATS = [], REQ = "";
-const fresh = () => { S.box ??= {}; S.rec ??= {}; S.seq ??= {}; S.drillBest ??= 0; S.last ??= {}; S.board ??= {};
+const fresh = () => { S.box ??= {}; S.rec ??= {}; S.seq ??= {}; S.drillBest ??= 0; S.last ??= {}; S.board ??= {}; S.idv ??= 0;
   S.drive ??= {}; S.drive.mode ??= "board"; S.drive.pace ??= "normal";
   S.drive.set ??= "started"; S.drive.rate ??= 1; S.drive.loop ??= true; S.drive.voiceName ??= ""; S.drive.voice ??= true; S.drive.carbtn ??= false; };
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
@@ -45,7 +45,112 @@ const itemBtn = (it, extra = "") => `<button class="item" data-learn="${it.id}">
 const wireItems = root => root.querySelectorAll("[data-learn]").forEach(b => b.onclick = () => go("recite", b.dataset.learn));
 
 // ---------- PLAN (home) ----------
+// A course pack may carry a `track` (stages of preparation) or a `plan` (a
+// countdown of days). Board prep wants days; getting ready to attend a course
+// wants stages, because nothing about it is due on one date.
 function plan() {
+  return OCS.track ? planTrack() : planDays();
+}
+
+// A fact counts as known once it has been answered right twice running in
+// cards (Leitner box 2), an item once it is board-ready, a checklist row once
+// it is ticked. Different kinds of ready, one bar.
+const KNOWN_BOX = 2;
+function stageParts(st) {
+  const cats = st.cats || [];
+  const facts = cats.length ? ALL.filter(c => cats.includes(c.cat)) : [];
+  const lists = (st.lists || []).map(id => (OCS.checklists || []).find(l => l.id === id)).filter(Boolean);
+  const items = st.items === "*" ? ITEMS : (st.items || []).map(item).filter(Boolean);
+  return { facts, lists, items };
+}
+function stageCount(st) {
+  const { facts, lists, items } = stageParts(st);
+  let done = 0, total = 0;
+  facts.forEach(f => { total++; if (box(f.id) >= KNOWN_BOX) done++; });
+  items.forEach(it => { total++; if (status(it.id) === "solid") done++; });
+  lists.forEach(l => { const [d, n] = ckCount(l); done += d; total += n; });
+  return [done, total];
+}
+
+function planTrack() {
+  const T = OCS.track, stages = T.stages || [];
+  const counts = stages.map(stageCount);
+  // A checklist may belong to more than one stage (the room list is both an
+  // arrival task and a daily standard). Stages may each count it, but the
+  // headline is distinct things to do, so count every unit once.
+  const seen = new Map();
+  stages.forEach(st => {
+    const { facts, lists, items } = stageParts(st);
+    facts.forEach(f => seen.set("f:" + f.id, box(f.id) >= KNOWN_BOX));
+    items.forEach(it => seen.set("i:" + it.id, status(it.id) === "solid"));
+    lists.forEach(l => l.groups.forEach(g => g.items.forEach(i =>
+      seen.set("c:" + ckKey(l.id, i.t), ckOn(l.id, i.t)))));
+  });
+  const total = seen.size;
+  const done = [...seen.values()].filter(Boolean).length;
+  const open = S.stageOpen || stages.find((s, i) => counts[i][0] < counts[i][1])?.id || stages[0].id;
+
+  app.innerHTML = `
+    <div class="hero">
+      <h2 style="margin:0">${esc(T.title || "Getting ready")}</h2>
+      <p class="sub" style="margin:6px 0 10px">${esc(T.sub || "")}</p>
+      <div class="stat"><span>${done} of ${total} done</span><span>${pct(done, total)}%</span></div>
+      <div class="bar"><i style="width:${pct(done, total)}%"></i></div>
+    </div>
+
+    ${stages.map((st, i) => {
+      const [d, n] = counts[i];
+      const { facts, lists, items } = stageParts(st);
+      const isOpen = st.id === open;
+      return `<details class="day ${d === n && n ? "done" : ""}" ${isOpen ? "open" : ""} data-stage="${esc(st.id)}">
+        <summary>
+          <span class="dot ${n && d === n ? "solid" : d ? "learning" : ""}"></span>
+          <span class="grow">${i + 1}. ${esc(st.t)}</span>
+          <span class="muted" style="font-weight:400;font-size:13px">${d}/${n}</span>
+        </summary>
+        <p class="sub" style="margin:8px 0 10px">${esc(st.why || "")}</p>
+        ${lists.length ? `<div class="srow"><span class="slab">Checklists</span><div class="schips">${
+          lists.map(l => { const [ld, ln] = ckCount(l);
+            return `<button class="chip${ld === ln ? " on" : ""}" data-list="${esc(l.id)}">${esc(l.title)} <small>${ld}/${ln}</small></button>`;
+          }).join("")}</div></div>` : ""}
+        ${(st.cats || []).length ? `<div class="srow"><span class="slab">Cards</span><div class="schips">${
+          (st.cats || []).map(c => {
+            const pool = ALL.filter(x => x.cat === c);
+            const k = pool.filter(x => box(x.id) >= KNOWN_BOX).length;
+            return `<button class="chip${k === pool.length ? " on" : ""}" data-cat="${esc(c)}">${esc(c)} <small>${k}/${pool.length}</small></button>`;
+          }).join("")}</div></div>` : ""}
+        ${items.length ? `<div class="srow"><span class="slab">Recite</span><div class="schips">
+            <button class="chip" data-mock="1">Mock board (${items.length} items)</button>
+          </div></div>
+          <div class="items">${items.filter(it => status(it.id) !== "solid").slice(0, 8).map(it => itemBtn(it)).join("")}</div>
+          ${items.every(it => status(it.id) === "solid") ? `<p class="muted" style="margin:6px 0 0">All ${items.length} are board-ready. Keep them warm.</p>` : ""}` : ""}
+      </details>`;
+    }).join("")}
+
+    <div class="card" style="margin-top:18px">
+      <h3>Making it stick</h3>
+      <ol class="tips">
+        <li><b>Say it out loud.</b> You will be asked for this standing up, not on paper. Speaking and hearing yourself trains the delivery as well as the words.</li>
+        <li><b>Test, don't reread.</b> Rereading feels productive and barely sticks. Pulling it from memory, even when you fail, is what builds it.</li>
+        <li><b>Space it out.</b> Two or three short sessions a day beat one long one. Review before sleep.</li>
+        <li><b>Walk the room.</b> For the locker and packing lists, stand in front of the real thing with the checklist open. Reading it on the couch proves nothing.</li>
+        <li><b>Learn where the lines are.</b> For honor and dismissal, you are not memorizing trivia \u2014 you are learning what ends a career before it starts.</li>
+      </ol>
+      <p class="muted" style="font-size:14px;margin:0">A card counts once you have answered it right twice running. An item counts once it is board-ready.</p>
+    </div>
+    <div class="row"><button class="btn ghost sm" id="reset">Reset all progress</button></div>`;
+
+  wireItems(app);
+  app.querySelectorAll("details[data-stage]").forEach(d => d.addEventListener("toggle", () => {
+    if (d.open) { S.stageOpen = d.dataset.stage; save(); }
+  }));
+  app.querySelectorAll("[data-list]").forEach(b => b.onclick = e => { e.preventDefault(); go("kit", b.dataset.list); });
+  app.querySelectorAll("[data-cat]").forEach(b => b.onclick = e => { e.preventDefault(); go("cards", b.dataset.cat); });
+  app.querySelectorAll("[data-mock]").forEach(b => b.onclick = e => { e.preventDefault(); go("board", "started"); });
+  $("#reset").onclick = () => { if (confirm("Reset ALL saved progress?")) { S = {}; fresh(); save(); plan(); } };
+}
+
+function planDays() {
   if (!S.planStart) { S.planStart = today(); S.boardDate = isoDay(Date.now() + 9 * DAY); save(); }
   const dayN = Math.min(PLAN.length, Math.max(1, daysBetween(S.planStart, today()) + 1));
   const left = daysBetween(today(), S.boardDate);
@@ -110,11 +215,11 @@ function plan() {
     <div class="row"><button class="btn ghost sm" id="restart">Restart the 9-day plan today</button><button class="btn ghost sm" id="reset">Reset all progress</button></div>`;
 
   wireItems(app);
-  $("#bd").onchange = e => { S.boardDate = e.target.value; save(); plan(); };
+  $("#bd").onchange = e => { S.boardDate = e.target.value; save(); planDays(); };
   $("#revBoard") && ($("#revBoard").onclick = () => go("board", review));
   $("#mock").onclick = () => go("board", "started");
-  $("#restart").onclick = () => { if (confirm("Restart the plan at Day 1 today? (Your progress stays.)")) { S.planStart = today(); save(); plan(); } };
-  $("#reset").onclick = () => { if (confirm("Reset ALL saved progress?")) { S = {}; fresh(); save(); plan(); } };
+  $("#restart").onclick = () => { if (confirm("Restart the plan at Day 1 today? (Your progress stays.)")) { S.planStart = today(); save(); planDays(); } };
+  $("#reset").onclick = () => { if (confirm("Reset ALL saved progress?")) { S = {}; fresh(); save(); planDays(); } };
 }
 
 // ---------- LEARN (recite) ----------
@@ -142,7 +247,7 @@ function diff(a, b) {
 const legend = `<p class="muted" style="font-size:13px"><span style="color:var(--good)">green</span> correct · <span style="color:var(--bad)">red strike</span> missed · <span style="color:var(--warn)">orange</span> extra/wrong</p>`;
 
 const LEVELS = ["Read aloud", "First letters", "50% blank", "Build up", "From memory"];
-function recite(id = PLAN[0].ids[0], level, upto = 1) {
+function recite(id = (PLAN[0] && PLAN[0].ids[0]) || (ITEMS[0] && ITEMS[0].id), level, upto = 1) {
   const it = item(id);
   if (level == null) level = status(id) === "new" ? 0 : status(id) === "learning" ? 3 : 4;
   app.innerHTML = `
@@ -856,11 +961,17 @@ function voiceCommands(onCmd) {
 }
 
 function driveSets() {
-  const dayN = S.planStart ? Math.min(PLAN.length, Math.max(1, daysBetween(S.planStart, today()) + 1)) : 1;
-  const todayIds = [...new Set(PLAN.slice(0, dayN).flatMap(d => d.ids))];
   const started = ITEMS.filter(it => S.last[it.id] || S.rec[it.id] || S.board[it.id]).map(it => it.id);
+  // "Everything through day N" only means something to a course on a day plan.
+  // A set that disappears is handled by the fallback where sets are chosen.
+  const days = [];
+  if (!OCS.track && PLAN.length) {
+    const dayN = S.planStart ? Math.min(PLAN.length, Math.max(1, daysBetween(S.planStart, today()) + 1)) : 1;
+    const todayIds = [...new Set(PLAN.slice(0, dayN).flatMap(d => d.ids))];
+    days.push(["today", `Everything through day ${dayN} (${todayIds.length})`, todayIds]);
+  }
   return [
-    ["today", `Everything through day ${dayN} (${todayIds.length})`, todayIds],
+    ...days,
     ["started", `Everything I've started (${started.length})`, started],
     ["weak", "Only items not yet board-ready", ITEMS.filter(it => status(it.id) !== "solid").map(it => it.id)],
     ["all", `All Required Knowledge (${ITEMS.length})`, ITEMS.map(it => it.id)],
@@ -1269,11 +1380,41 @@ function initCourse(pack) {
   ];
   PLAN = pack.plan || [];
   REQ = pack.reqTag || "\u2605 Required Knowledge";
-  (pack.facts || []).forEach((f, i) => f.id = "f" + i);
+  // Fact ids are derived from the question, not the array index: inserting or
+  // re-ordering a fact must never move somebody's flashcard progress onto a
+  // different card. Index ids saved before this change are migrated once.
+  (pack.facts || []).forEach((f, i) => { f.id = factId(f.q); f.oldId = "f" + i; });
+  // Two questions hashing alike would silently share one card's progress.
+  // Vanishingly unlikely, but cheap to rule out: on a clash, both fall back
+  // to their index id, which is unique by construction.
+  const byId = {};
+  (pack.facts || []).forEach(f => (byId[f.id] = byId[f.id] || []).push(f));
+  Object.values(byId).forEach(g => { if (g.length > 1) g.forEach(f => (f.id = f.oldId)); });
+  migrateFactIds(pack.facts || []);
   const seqCards = (pack.sequences || []).map(s => ({ id: "s-" + s.id, cat: "Lists", req: s.ref, q: s.title, a: s.steps.map((x, i) => (i + 1) + ". " + x).join("\n"), long: true }));
   const recCards = (pack.recitals || []).map(r => ({ id: "r-" + r.id, cat: "Recitals", req: r.ref, q: "Recite: " + r.title, a: r.lines.join("\n"), long: true }));
   ALL = [...(pack.facts || []), ...seqCards, ...recCards];
   CATS = [...new Set(ALL.map(c => c.cat))];
+}
+
+// A short stable hash of the question text. Collisions would merge two cards'
+// progress, so initCourse checks for them and falls back to the index there.
+function factId(q) {
+  let h = 2166136261;
+  for (let i = 0; i < q.length; i++) { h ^= q.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return "f_" + (h >>> 0).toString(36);
+}
+
+// One-time: progress saved under the old index ids ("f0", "f1", ...) moves to
+// the new content ids. Facts have only ever been appended, so position i still
+// means the same question. Runs once per course, then records that it has.
+function migrateFactIds(facts) {
+  if (!facts.length || (S.idv || 0) >= 1) return;
+  const box = S.box || {};
+  const moved = {};
+  facts.forEach(f => { if (box[f.oldId] != null && box[f.id] == null) moved[f.id] = box[f.oldId]; });
+  Object.assign(box, moved);
+  S.box = box; S.idv = 1; save();
 }
 
 function courseDot(id) {

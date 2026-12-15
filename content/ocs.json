@@ -1,6 +1,6 @@
 {
  "id": "ocs",
- "title": "ARNG OCS Board Prep",
+ "title": "ARNG Officer Candidate School",
  "short": "OCS",
  "branch": "Army National Guard",
  "kind": "Commissioning course",
@@ -4995,5 +4995,87 @@
     }
    ]
   }
- ]
+ ],
+ "track": {
+  "title": "Getting ready for OCS",
+  "sub": "Work down the list. Each stage is a different kind of ready.",
+  "stages": [
+   {
+    "id": "before",
+    "t": "Before you report",
+    "why": "The things you can only fix now. Pack off the real list, confirm nothing on the contraband list is coming, and have a passing ACFT no more than 60 days old on day one.",
+    "lists": [
+     "pack-winter",
+     "pack-summer",
+     "contraband"
+    ],
+    "cats": [
+     "Fitness"
+    ]
+   },
+   {
+    "id": "arrive",
+    "t": "What the first days look like",
+    "why": "In-processing, the week one inventory, and signing for the SOP. Know the shape of the course and your phase before you are standing in it.",
+    "cats": [
+     "Course",
+     "Phases"
+    ],
+    "lists": [
+     "room"
+    ]
+   },
+   {
+    "id": "cold",
+    "t": "Know it cold",
+    "why": "Appendix B. You already proved this at the board — keep it warm, because you will be asked for it on the spot, and a stumble costs you more here than it did there.",
+    "cats": [
+     "Required"
+    ],
+    "items": "*"
+   },
+   {
+    "id": "standard",
+    "t": "Living to the standard",
+    "why": "The daily grind: how you dress, move, eat, report and keep your room. This is most of what you are corrected on, and almost none of it is hard — it is just specific.",
+    "cats": [
+     "Discipline",
+     "Uniform",
+     "Courtesies",
+     "Reporting",
+     "Movement",
+     "DFAC",
+     "Classroom",
+     "Accountability",
+     "Policies"
+    ],
+    "lists": [
+     "room"
+    ]
+   },
+   {
+    "id": "lead",
+    "t": "Leading, and being graded on it",
+    "why": "You will rotate through the positions and be rated in them. Know the duties of the job before you are handed it, and know the TLPs well enough to run them under pressure.",
+    "cats": [
+     "Leadership",
+     "TLPs",
+     "Tactical",
+     "Academics"
+    ]
+   },
+   {
+    "id": "stay",
+    "t": "Staying in the course",
+    "why": "The honor code, the grounds for dismissal, and the safety and social standards. Worth knowing exactly where the lines are, rather than finding out.",
+    "cats": [
+     "Honor",
+     "Dismissal",
+     "Safety",
+     "Social",
+     "Sensitive items"
+    ]
+   }
+  ]
+ }
 }
