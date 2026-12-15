@@ -469,7 +469,7 @@ function cards(cat = REQ) {
     }
     cur = queue.shift(); flipped = false;
     fc.classList.toggle("req", !!cur.req);
-    fc.innerHTML = `<div class="row" style="justify-content:center">${cur.req ? rk("Required · " + cur.req) : ""}<span class="tag">${esc(cur.cat)}</span></div><div style="margin-top:12px">${esc(cur.q)}</div>`;
+    fc.innerHTML = `<div class="row" style="justify-content:center">${cur.req ? rk("Required · " + cur.req) : ""}<span class="tag">${esc(cur.cat)}</span>${cur.src ? `<span class="tag">§ ${esc(cur.src)}</span>` : ""}</div><div style="margin-top:12px">${esc(cur.q)}</div>`;
     $("#grade").style.visibility = "hidden";
     $("#cnt").textContent = `${queue.length + 1} left · box ${box(cur.id)}/5`;
   }
@@ -589,7 +589,7 @@ function run(reqOnly) {
   }, 200);
   function show() {
     q = makeQ(reqOnly); locked = false;
-    $("#qc").innerHTML = (q.req ? rk(q.req) + " " : "") + esc(q.cat); $("#qq").textContent = q.q;
+    $("#qc").innerHTML = (q.req ? rk(q.req) + " " : "") + esc(q.cat) + (q.src ? ` <span class="tag">§ ${esc(q.src)}</span>` : ""); $("#qq").textContent = q.q;
     $("#qo").innerHTML = q.opts.map((o, i) => `<button class="opt" data-i="${i}"><span class="kbd">${i + 1}</span> ${esc(o)}</button>`).join("");
     $("#qo").querySelectorAll(".opt").forEach(b => b.onclick = () => answer(+b.dataset.i));
   }

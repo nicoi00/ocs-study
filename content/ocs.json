@@ -6,8 +6,8 @@
  "kind": "Commissioning course",
  "reqLabel": "Appendix B · Required Knowledge",
  "reqTag": "★ Required Knowledge",
- "authority": "OCSOP, 1 OCT 2024 — 2nd BN (OCS), 200th RGT (LDR)",
- "blurb": "Memorize the Appendix B Required Knowledge for the OCS board: creeds, definitions, ordered lists and the mock board.",
+ "authority": "OCSOP 1 OCT 2024 (REVISED) — 2nd BN (OCS), 200th RGT (LDR) ARNG",
+ "blurb": "The whole Alabama OCSOP: Appendix B required knowledge, the honor system, course standards, academics, fitness and procedures.",
  "note": "Built for the 2nd BN (OCS), 200th RGT SOP. Other schools: check your own Alma Mater and local items.",
  "planDays": 9,
  "recitals": [
@@ -1979,6 +1979,567 @@
     "Task and purpose only",
     "Leader's intent and concept",
     "Terrain and weather"
+   ]
+  },
+  {
+   "cat": "Phases",
+   "src": "1-2",
+   "q": "What is the ARNG OCS mission?",
+   "a": "To train, educate, and commission officers to provide the Army with leaders of character who live by the Army ethic.",
+   "w": [
+    "To train enlisted Soldiers in basic leadership",
+    "To evaluate officers for promotion",
+    "To certify instructors for the Infantry School"
+   ]
+  },
+  {
+   "cat": "Phases",
+   "src": "1-3",
+   "q": "How long is the Traditional OCS program?",
+   "a": "10 to 12 months",
+   "w": [
+    "6 to 8 months",
+    "8 weeks",
+    "14 to 16 months"
+   ]
+  },
+  {
+   "cat": "Phases",
+   "src": "1-3",
+   "q": "How long is the Condensed OCS program?",
+   "a": "6 to 8 months",
+   "w": [
+    "10 to 12 months",
+    "8 weeks",
+    "4 months"
+   ]
+  },
+  {
+   "cat": "Phases",
+   "src": "1-3",
+   "q": "How long is the Accelerated OCS program?",
+   "a": "8 weeks",
+   "w": [
+    "6 weeks",
+    "12 weeks",
+    "16 weeks"
+   ]
+  },
+  {
+   "cat": "Phases",
+   "src": "1-3",
+   "q": "How many phases does the OCS POI have?",
+   "a": "Three, with a Pre-OCS phase before Phase I",
+   "w": [
+    "Two, with no pre-phase",
+    "Four phases",
+    "Three, with no pre-phase"
+   ]
+  },
+  {
+   "cat": "Phases",
+   "src": "1-3",
+   "q": "What does the Pre-Phase consist of?",
+   "a": "Typically three IDT periods of basic soldier skills, drill and ceremony, physical readiness training, land navigation, and administrative preparation",
+   "w": [
+    "One 15-day annual training period",
+    "Four weeks of active duty training",
+    "Two IDT periods of classroom instruction only"
+   ]
+  },
+  {
+   "cat": "Phases",
+   "src": "1-3",
+   "q": "What does Phase I consist of?",
+   "a": "One 15-day annual training period or active-duty training",
+   "w": [
+    "Four weeks of ADT",
+    "48 UTAs over 10 months",
+    "Three IDT periods"
+   ]
+  },
+  {
+   "cat": "Phases",
+   "src": "1-3",
+   "q": "What levels does Phase I training focus on?",
+   "a": "Individual, company, and platoon level",
+   "w": [
+    "Individual, squad, and platoon level",
+    "Squad and platoon level only",
+    "Company and battalion level"
+   ]
+  },
+  {
+   "cat": "Phases",
+   "src": "1-3",
+   "q": "What levels does Phase II training focus on?",
+   "a": "Individual, squad, and platoon level",
+   "w": [
+    "Individual, company, and platoon level",
+    "Platoon and company level",
+    "Team and squad level only"
+   ]
+  },
+  {
+   "cat": "Phases",
+   "src": "1-3",
+   "q": "In the Accelerated program, what is Phase II?",
+   "a": "A four-week ADT period",
+   "w": [
+    "IDT weekends between annual training periods",
+    "One 15-day annual training period",
+    "Eight weeks of ADT"
+   ]
+  },
+  {
+   "cat": "Phases",
+   "src": "1-3",
+   "q": "How many UTAs does Phase II use?",
+   "a": "48 UTAs",
+   "w": [
+    "24 UTAs",
+    "36 UTAs",
+    "60 UTAs"
+   ]
+  },
+  {
+   "cat": "Phases",
+   "src": "1-3",
+   "q": "What does Phase III consist of?",
+   "a": "One 15-day annual training period or active-duty training, focused on tactical operations and field leadership",
+   "w": [
+    "Four weeks of ADT focused on academics",
+    "IDT weekends focused on drill and ceremony",
+    "Three IDT periods of land navigation"
+   ]
+  },
+  {
+   "cat": "Phases",
+   "src": "1-3",
+   "q": "What is the Platoon Trainer's role in Phase III?",
+   "a": "Teacher, mentor, and role model",
+   "w": [
+    "Primary evaluator and disciplinarian",
+    "Squad leader and instructor",
+    "Observer only"
+   ]
+  },
+  {
+   "cat": "Course",
+   "src": "1-4",
+   "q": "What are the graduation standard areas for OCS?",
+   "a": "Academics, Leadership, Moral Character, Medical, Physical Readiness, and Weight standards",
+   "w": [
+    "Academics, Leadership, and Physical Readiness only",
+    "Academics, Medical, and Weight only",
+    "Leadership and Moral Character only"
+   ]
+  },
+  {
+   "cat": "Course",
+   "src": "1-4",
+   "q": "What does the academics graduation standard require?",
+   "a": "Attend all required training and pass all examinations",
+   "w": [
+    "Maintain an 80 percent average",
+    "Pass all examinations on the first attempt",
+    "Attend 90 percent of training"
+   ]
+  },
+  {
+   "cat": "Course",
+   "src": "1-4",
+   "q": "What does the leadership graduation standard require?",
+   "a": "Serve in various command positions during all phases and achieve an overall satisfactory leadership rating",
+   "w": [
+    "Serve as Platoon Leader at least once",
+    "Receive a superior rating in one phase",
+    "Lead a squad during the FLX"
+   ]
+  },
+  {
+   "cat": "Course",
+   "src": "1-4",
+   "q": "How recent must a passing ACFT be before the school start date?",
+   "a": "No more than 60 days prior",
+   "w": [
+    "No more than 30 days prior",
+    "No more than 90 days prior",
+    "No more than 6 months prior"
+   ]
+  },
+  {
+   "cat": "Fitness",
+   "src": "1-4",
+   "q": "Which foot march must be completed during Phase I?",
+   "a": "A 6-mile foot march within the time limit",
+   "w": [
+    "A 9-mile foot march",
+    "A 12-mile foot march",
+    "A 4-mile foot march"
+   ]
+  },
+  {
+   "cat": "Fitness",
+   "src": "1-4",
+   "q": "Which foot marches and run must be completed during Phase II?",
+   "a": "A 9-mile foot march, a 12-mile foot march, and a 4-mile company run",
+   "w": [
+    "A 6-mile foot march and a 4-mile run",
+    "A 12-mile foot march only",
+    "A 9-mile foot march and a 2-mile run"
+   ]
+  },
+  {
+   "cat": "Fitness",
+   "src": "1-4",
+   "q": "Where are the required times for the physical fitness events?",
+   "a": "The Individual Self-Assessment Plan (ISAP)",
+   "w": [
+    "The training schedule",
+    "AR 350-1",
+    "The POI"
+   ]
+  },
+  {
+   "cat": "Fitness",
+   "src": "3-5",
+   "q": "How many record ACFTs will a candidate take?",
+   "a": "A minimum of two, and DTMS may require a third for Traditional candidates",
+   "w": [
+    "Exactly one",
+    "Exactly three for all candidates",
+    "One per phase"
+   ]
+  },
+  {
+   "cat": "Fitness",
+   "src": "3-5",
+   "q": "When are the two record ACFTs conducted?",
+   "a": "The first within 60 days prior to the start of Phase I, the second prior to the start of Phase III",
+   "w": [
+    "At the start and end of Phase II",
+    "Both during Phase I",
+    "At the start of each phase"
+   ]
+  },
+  {
+   "cat": "Fitness",
+   "src": "3-5",
+   "q": "Besides daily PT, what events do candidates participate in?",
+   "a": "Foot marches, ability group runs, a 4-mile release run, and the confidence obstacle course",
+   "w": [
+    "Only foot marches and combatives",
+    "Swimming and the obstacle course",
+    "Ability group runs and a 2-mile run"
+   ]
+  },
+  {
+   "cat": "Fitness",
+   "src": "3-5",
+   "q": "What does the physical fitness program emphasize?",
+   "a": "Running, endurance, and upper body strength",
+   "w": [
+    "Speed and agility",
+    "Flexibility and core strength",
+    "Combatives and grappling"
+   ]
+  },
+  {
+   "cat": "Fitness",
+   "src": "3-5",
+   "q": "What are the two objectives of OCS physical training?",
+   "a": "Teach candidates how to conduct a unit level physical fitness program, and help them achieve and maintain a high level of fitness during the course",
+   "w": [
+    "Pass the ACFT and complete the foot marches",
+    "Build stamina and reduce injuries",
+    "Prepare for the confidence course and combatives"
+   ]
+  },
+  {
+   "cat": "Academics",
+   "src": "3-3",
+   "q": "How many written exams are there in Phase I?",
+   "a": "Two written exams, plus day and night dismounted land navigation practical exams",
+   "w": [
+    "Five written exams",
+    "Three written exams",
+    "One written exam and one practical"
+   ]
+  },
+  {
+   "cat": "Academics",
+   "src": "3-3",
+   "q": "How many written exams are there in Phase II?",
+   "a": "Five",
+   "w": [
+    "Two",
+    "Three",
+    "Seven"
+   ]
+  },
+  {
+   "cat": "Academics",
+   "src": "3-3",
+   "q": "How many retests does each exam get?",
+   "a": "One",
+   "w": [
+    "Two",
+    "None",
+    "Unlimited within the phase"
+   ]
+  },
+  {
+   "cat": "Academics",
+   "src": "3-3",
+   "q": "What happens if a candidate fails a retest?",
+   "a": "Academic dismissal",
+   "w": [
+    "A second retest is scheduled",
+    "Recycle to the next class",
+    "A counseling statement and a third attempt"
+   ]
+  },
+  {
+   "cat": "Academics",
+   "src": "3-1",
+   "q": "Which tests does a recycled candidate take?",
+   "a": "All tests, regardless of whether they were previously passed",
+   "w": [
+    "Only the tests previously failed",
+    "Only the phase exams",
+    "None, previous passes carry over"
+   ]
+  },
+  {
+   "cat": "Academics",
+   "src": "3-3",
+   "q": "Where is the breakdown of all exams and their requirements?",
+   "a": "The ISAP",
+   "w": [
+    "The training schedule",
+    "The POI",
+    "Appendix B"
+   ]
+  },
+  {
+   "cat": "Academics",
+   "src": "3-2",
+   "q": "Whose responsibility is preparation for each class?",
+   "a": "The candidate's",
+   "w": [
+    "The Platoon Trainer's",
+    "The squad leader's",
+    "The instructional department's"
+   ]
+  },
+  {
+   "cat": "Academics",
+   "src": "3-4",
+   "q": "What must a candidate do during the FLX?",
+   "a": "Conduct troop leading procedures, write an OPORD, create a sand table, and lead a squad on a 300 to 400 meter lane to an objective",
+   "w": [
+    "Write an OPORD and brief it to the cadre",
+    "Lead a platoon attack on a fixed objective",
+    "Conduct a leader's recon and call for fire"
+   ]
+  },
+  {
+   "cat": "Academics",
+   "src": "3-4",
+   "q": "How long is the FLX lane?",
+   "a": "300 to 400 meters",
+   "w": [
+    "100 to 200 meters",
+    "500 to 600 meters",
+    "800 to 1000 meters"
+   ]
+  },
+  {
+   "cat": "Academics",
+   "src": "3-4",
+   "q": "How is the FLX progressive?",
+   "a": "It begins with individual and team development, then moves to squad and platoon operations",
+   "w": [
+    "It begins at platoon level and narrows to squad",
+    "It alternates between squad and platoon each day",
+    "It is conducted entirely at squad level"
+   ]
+  },
+  {
+   "cat": "Academics",
+   "src": "3-4",
+   "q": "What is conducted during and after the FLX so candidates can learn from it?",
+   "a": "After Action Reviews (AARs)",
+   "w": [
+    "Written self-evaluations",
+    "Peer evaluations",
+    "Counseling statements"
+   ]
+  },
+  {
+   "cat": "Honor",
+   "src": "2-2",
+   "q": "What are the four ways to violate the Honor Code?",
+   "a": "Lying, cheating, stealing, or tolerating those who do",
+   "w": [
+    "Lying, cheating, stealing, or quibbling",
+    "Lying, stealing, plagiarism, or fraternization",
+    "Cheating, stealing, tolerating, or disobeying"
+   ]
+  },
+  {
+   "cat": "Honor",
+   "src": "2-2",
+   "q": "What counts as tolerating?",
+   "a": "Having firsthand knowledge, not hearsay, of an honor violation and not confronting the offender to self-report or reporting it directly",
+   "w": [
+    "Hearing a rumor of a violation and not reporting it",
+    "Witnessing a policy violation and staying silent",
+    "Failing to correct a peer's uniform"
+   ]
+  },
+  {
+   "cat": "Honor",
+   "src": "2-1",
+   "q": "If a candidate knows of an Honor Code violation but fails to report it, what has happened?",
+   "a": "That candidate has committed an Honor Code violation",
+   "w": [
+    "Nothing, reporting is encouraged but not required",
+    "A policy violation",
+    "It is handled as a disciplinary matter"
+   ]
+  },
+  {
+   "cat": "Honor",
+   "src": "2-2",
+   "q": "What is plagiarism?",
+   "a": "Presenting someone else's work as your own without proper reference or documentation",
+   "w": [
+    "Working with another candidate on homework",
+    "Using a source the instructor did not assign",
+    "Quoting a regulation without a page number"
+   ]
+  },
+  {
+   "cat": "Honor",
+   "src": "2-2",
+   "q": "How may a candidate answer a frivolous question of a deeply personal nature?",
+   "a": "“Sir, that is a personal matter.”",
+   "w": [
+    "“Sir, I decline to answer.”",
+    "“Sir, that is classified.”",
+    "The candidate must answer fully regardless"
+   ]
+  },
+  {
+   "cat": "Honor",
+   "src": "2-2",
+   "q": "When is tact allowed?",
+   "a": "Only to spare the feelings of others; it is never condoned to suppress a truth the candidate does not wish to disclose",
+   "w": [
+    "Whenever the truth would embarrass the chain of command",
+    "When answering questions about peers",
+    "When a cadre member asks a personal question"
+   ]
+  },
+  {
+   "cat": "Honor",
+   "src": "2-3",
+   "q": "What two parts make up an honor violation?",
+   "a": "The act and the intent of the accused",
+   "w": [
+    "The act and the result",
+    "The intent and the report",
+    "The violation and the punishment"
+   ]
+  },
+  {
+   "cat": "Honor",
+   "src": "2-3",
+   "q": "Is an intentional violation of the OCSOP an honor violation?",
+   "a": "No. Violations of the OCSOP, policy letters, or Platoon Trainer rules are handled as disciplinary matters",
+   "w": [
+    "Yes, any intentional violation is dishonorable",
+    "Only if it is repeated",
+    "Only if the candidate denies it"
+   ]
+  },
+  {
+   "cat": "Honor",
+   "src": "2-3",
+   "q": "What are examples of policy violations?",
+   "a": "Fraternization, unauthorized departure from the company area, unauthorized absence from scheduled training, and possessing unauthorized items",
+   "w": [
+    "Lying, cheating, stealing, and tolerating",
+    "Plagiarism and quibbling",
+    "Honor Code violations reported by a peer"
+   ]
+  },
+  {
+   "cat": "Honor",
+   "src": "2-1",
+   "q": "What is the honor principle governing a candidate's work?",
+   "a": "“Each student's work is to be his/her own” — no student may give or receive unauthorized aid",
+   "w": [
+    "All work must be checked by a peer before submission",
+    "Candidates may collaborate unless told otherwise",
+    "Group work is the standard at OCS"
+   ]
+  },
+  {
+   "cat": "Honor",
+   "src": "2-2",
+   "q": "What is cheating under the Honor Code?",
+   "a": "Acting out of self-interest by using or sharing information you or others should not have had access to, or by plagiarism",
+   "w": [
+    "Any collaboration on an assignment",
+    "Using notes during a practical exam",
+    "Helping a peer prepare for a test"
+   ]
+  },
+  {
+   "cat": "Honor",
+   "src": "2-2",
+   "q": "What is stealing under the Honor Code?",
+   "a": "Wrongfully taking, obtaining, or withholding possessions, money, or personal property with intent to permanently deprive or defraud the owner",
+   "w": [
+    "Borrowing a peer's equipment without asking",
+    "Keeping found property overnight",
+    "Using government property for personal use"
+   ]
+  },
+  {
+   "cat": "Honor",
+   "src": "2-2",
+   "q": "Do gestures fall under the Honor Code?",
+   "a": "Yes. Any gesture that conveys a message, such as nodding or raising a hand, must be truthful",
+   "w": [
+    "No, only oral and written statements",
+    "Only in the classroom",
+    "Only when made to a cadre member"
+   ]
+  },
+  {
+   "cat": "Honor",
+   "src": "2-2",
+   "q": "May candidates work together?",
+   "a": "Yes when the instructor directs or permits it, but every graded requirement, oral or written, must be an individual effort",
+   "w": [
+    "Never, all work is individual",
+    "Always, OCS encourages collaboration",
+    "Only on un-graded homework, never in class"
+   ]
+  },
+  {
+   "cat": "Honor",
+   "src": "2-1",
+   "q": "Who is responsible for the actions of fellow officers?",
+   "a": "Officers are responsible for the actions of all their fellow officers; the dishonorable acts of one diminish the corps",
+   "w": [
+    "Each officer is responsible only for their own conduct",
+    "The chain of command alone",
+    "The senior officer present"
    ]
   }
  ],
