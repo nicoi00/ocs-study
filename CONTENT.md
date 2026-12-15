@@ -108,6 +108,21 @@ a review or mock-board day. The plan's length sets the countdown.
 - **No DoD seals or unit crests** in the branding — separate statutes from
   copyright, and they imply endorsement.
 
+## Working from a source document
+
+Put the document in `source/` — that folder is gitignored, and so are
+`*.pdf` and `*.docx` anywhere in the repo. Check its cover page first:
+
+- **Distribution A / unmarked** — the content can be published.
+- **CUI, FOUO, or Distribution B–F** — the document stays local. Distilled
+  study questions in your own words can still be published, but no verbatim
+  text, no forms, no rosters, no names or phone numbers, and nothing that only
+  makes sense as a copy of the document.
+
+Distilling means writing what a candidate has to *know* as a question and an
+answer, not transcribing paragraphs. "How many demerits before a board?" is
+study material. A scanned page is a copy.
+
 ## Checking your pack
 
 ```powershell
