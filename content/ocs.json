@@ -7,7 +7,7 @@
  "reqLabel": "Appendix B · Required Knowledge",
  "reqTag": "★ Required Knowledge",
  "authority": "OCSOP 1 OCT 2024 (REVISED) — 2nd BN (OCS), 200th RGT (LDR) ARNG",
- "blurb": "The whole Alabama OCSOP: Appendix B required knowledge, the honor system, course standards, academics, fitness and procedures.",
+ "blurb": "The whole Alabama OCSOP: Appendix B required knowledge, the honor system, course standards, academics, leadership duties, policies, dismissal, plus packing and room checklists.",
  "note": "Built for the 2nd BN (OCS), 200th RGT SOP. Other schools: check your own Alma Mater and local items.",
  "planDays": 9,
  "recitals": [
@@ -2541,6 +2541,1293 @@
     "The chain of command alone",
     "The senior officer present"
    ]
+  },
+  {
+   "cat": "Leadership",
+   "src": "4-6",
+   "q": "What are the three Company Headquarters positions, the Top Three?",
+   "a": "Company Commander, Executive Officer, and First Sergeant",
+   "w": [
+    "Company Commander, Platoon Leader, and First Sergeant",
+    "Executive Officer, First Sergeant, and Platoon Sergeant",
+    "Company Commander, Executive Officer, and Platoon Leader"
+   ]
+  },
+  {
+   "cat": "Leadership",
+   "src": "4-6",
+   "q": "What are the platoon level candidate positions?",
+   "a": "Platoon Leader, Platoon Sergeant, and three to four Squad Leaders",
+   "w": [
+    "Platoon Leader and Platoon Sergeant only",
+    "Platoon Leader, Platoon Sergeant, and two Squad Leaders",
+    "Platoon Sergeant and four Team Leaders"
+   ]
+  },
+  {
+   "cat": "Leadership",
+   "src": "4-6",
+   "q": "Which candidate positions are evaluated and require formal counseling by cadre?",
+   "a": "Squad leader and above",
+   "w": [
+    "Platoon leader and above",
+    "Team leader and above",
+    "Only the Top Three"
+   ]
+  },
+  {
+   "cat": "Leadership",
+   "src": "4-6",
+   "q": "How often do candidate leadership positions rotate in Phase I?",
+   "a": "Normally every 24 hours",
+   "w": [
+    "Every 48 hours",
+    "Every IDT period",
+    "Once a week"
+   ]
+  },
+  {
+   "cat": "Leadership",
+   "src": "4-6",
+   "q": "What is the limit on a Phase II platoon leadership position?",
+   "a": "It will not exceed 48 hours or one IDT period",
+   "w": [
+    "It will not exceed 24 hours",
+    "It will not exceed one week",
+    "There is no limit"
+   ]
+  },
+  {
+   "cat": "Leadership",
+   "src": "4-6",
+   "q": "Who rates the Squad Leader, Platoon Sergeant and Platoon Leader?",
+   "a": "The Platoon Trainer",
+   "w": [
+    "The Candidate Company Commander",
+    "The Senior Trainer",
+    "The First Sergeant"
+   ]
+  },
+  {
+   "cat": "Leadership",
+   "src": "4-6",
+   "q": "Who rates the Candidate First Sergeant?",
+   "a": "The 1SG or the Company Commander",
+   "w": [
+    "The Platoon Trainer",
+    "The Executive Officer",
+    "The Senior Trainer"
+   ]
+  },
+  {
+   "cat": "Leadership",
+   "src": "4-6",
+   "q": "Who rates the Candidate Executive Officer?",
+   "a": "The XO or the Senior Trainer",
+   "w": [
+    "The Platoon Trainer",
+    "The Company Commander",
+    "The First Sergeant"
+   ]
+  },
+  {
+   "cat": "Leadership",
+   "src": "4-5",
+   "q": "What two forms does the candidate assessment process use?",
+   "a": "The Self-Assessment Report and the Spot Report",
+   "w": [
+    "The DA Form 4856 and the OER",
+    "The Spot Report and the DA Form 2166",
+    "The Self-Assessment Report and the AAR"
+   ]
+  },
+  {
+   "cat": "Leadership",
+   "src": "4-5",
+   "q": "When does a candidate complete the Self-Assessment Report?",
+   "a": "During the leadership position, before the Trainer counsels them",
+   "w": [
+    "After counseling only",
+    "At the end of each phase",
+    "Before assuming the position"
+   ]
+  },
+  {
+   "cat": "Leadership",
+   "src": "4-5",
+   "q": "What is the Spot Report used for?",
+   "a": "Trainers record a candidate's behavior, whether negative or positive",
+   "w": [
+    "Recording only negative behavior",
+    "Recording the leadership rating",
+    "Documenting counseling sessions"
+   ]
+  },
+  {
+   "cat": "Leadership",
+   "src": "4-7",
+   "q": "What is the Candidate Company Commander responsible for?",
+   "a": "All that the company does or fails to do, including its discipline, welfare, morale and control",
+   "w": [
+    "Only the training schedule and reports",
+    "The Top Three and the platoon leaders only",
+    "Administrative matters and accountability"
+   ]
+  },
+  {
+   "cat": "Leadership",
+   "src": "4-7",
+   "q": "Through whom does the Candidate CO exercise command?",
+   "a": "Through the XO, the 1SG and the Platoon Leaders",
+   "w": [
+    "Through the 1SG alone",
+    "Through the Platoon Sergeants",
+    "Directly through the squad leaders"
+   ]
+  },
+  {
+   "cat": "Leadership",
+   "src": "4-7",
+   "q": "What is the Candidate XO's role?",
+   "a": "Principal assistant to the CO, their chief advisor and administrator, who assumes command in the CO's absence",
+   "w": [
+    "The company's senior enlisted advisor",
+    "The officer responsible for accountability",
+    "The primary trainer of the platoon leaders"
+   ]
+  },
+  {
+   "cat": "Leadership",
+   "src": "4-7",
+   "q": "Who is the Platoon Leader responsible to and for?",
+   "a": "The PL commands the platoon and is responsible for everything the platoon does or fails to do",
+   "w": [
+    "Only for the squad leaders' performance",
+    "For accountability and reports only",
+    "For the platoon sergeant alone"
+   ]
+  },
+  {
+   "cat": "Leadership",
+   "src": "4-7",
+   "q": "How does the Platoon Leader command?",
+   "a": "Primarily through the squad leaders, delegating authority through the platoon sergeant",
+   "w": [
+    "Directly to each soldier",
+    "Through the platoon sergeant alone",
+    "Through the first sergeant"
+   ]
+  },
+  {
+   "cat": "Leadership",
+   "src": "4-7",
+   "q": "What must a platoon notebook or binder contain?",
+   "a": "The platoon roster, additional duties roster, leadership, and anything else the Platoon Trainer requires",
+   "w": [
+    "The training schedule and counseling forms",
+    "Only the platoon roster",
+    "The OCSOP and the ISAP"
+   ]
+  },
+  {
+   "cat": "Leadership",
+   "src": "4-7",
+   "q": "What is the Platoon Sergeant's role?",
+   "a": "Principal assistant to the PL, who assumes command of the platoon in the PL's absence",
+   "w": [
+    "The direct supervisor of individual squad members",
+    "The platoon's training officer",
+    "The PL's rater"
+   ]
+  },
+  {
+   "cat": "Leadership",
+   "src": "4-7",
+   "q": "Under what reference does the PSG conduct formations?",
+   "a": "Chapter 7, TC 3-21.5, Drill and Ceremonies",
+   "w": [
+    "AR 670-1",
+    "AR 600-20",
+    "TC 3-22.20"
+   ]
+  },
+  {
+   "cat": "Leadership",
+   "src": "4-7",
+   "q": "What is the Squad Leader?",
+   "a": "The direct supervisor of the individual squad members",
+   "w": [
+    "The platoon sergeant's assistant",
+    "The senior candidate in the platoon",
+    "An unevaluated position"
+   ]
+  },
+  {
+   "cat": "Leadership",
+   "src": "4-7",
+   "q": "To whom does the Squad Leader report changes in squad status?",
+   "a": "The Platoon Sergeant",
+   "w": [
+    "The Platoon Leader",
+    "The First Sergeant",
+    "The Platoon Trainer"
+   ]
+  },
+  {
+   "cat": "Leadership",
+   "src": "4-7",
+   "q": "What happens if a candidate not in a leadership role fails to respect those who are?",
+   "a": "It is grounds for lack of adaptability, captured by negative spot reports, DA Form 4856, and a recommendation for recycle",
+   "w": [
+    "A verbal reprimand only",
+    "It is noted on the self-assessment report",
+    "Nothing, only leaders are evaluated"
+   ]
+  },
+  {
+   "cat": "Leadership",
+   "src": "4-3",
+   "q": "How many steps are in the Troop Leading Procedures?",
+   "a": "Eight",
+   "w": [
+    "Five",
+    "Seven",
+    "Nine"
+   ]
+  },
+  {
+   "cat": "Leadership",
+   "src": "4-4",
+   "q": "What is the basis for all leadership evaluation at OCS?",
+   "a": "Performance",
+   "w": [
+    "Potential",
+    "Peer ratings",
+    "Academic standing"
+   ]
+  },
+  {
+   "cat": "Leadership",
+   "src": "4-4",
+   "q": "What may result from failing to correct leadership shortcomings after counseling?",
+   "a": "Dismissal",
+   "w": [
+    "A written assignment",
+    "Recycle to the next phase",
+    "Loss of privileges"
+   ]
+  },
+  {
+   "cat": "Leadership",
+   "src": "A-2",
+   "q": "What are the four interrelated identities of an officer?",
+   "a": "Warrior, servant of the nation, member of a profession, and leader of character",
+   "w": [
+    "Leader, trainer, manager, and mentor",
+    "Warrior, scholar, diplomat, and leader",
+    "Servant, warrior, teacher, and counselor"
+   ]
+  },
+  {
+   "cat": "Leadership",
+   "src": "A-2",
+   "q": "What is an officer's order of responsibility as a public servant?",
+   "a": "First to the Nation, then to the Army, then to the unit and their Soldiers",
+   "w": [
+    "First to their Soldiers, then the unit, then the Army",
+    "First to the Army, then the Nation",
+    "First to the unit, then the Nation"
+   ]
+  },
+  {
+   "cat": "Leadership",
+   "src": "A-3",
+   "q": "What is empathy, as a leader attribute?",
+   "a": "The ability to see something from another person's point of view, and to identify with and enter into their feelings and emotions",
+   "w": [
+    "The ability to put the mission before personal feelings",
+    "Treating people as they should be treated",
+    "Understanding a subordinate's job"
+   ]
+  },
+  {
+   "cat": "Leadership",
+   "src": "A-3",
+   "q": "What is discipline, as a leader attribute?",
+   "a": "A mental attitude and state of training that renders obedience instinctive, founded on respect for and loyalty to proper authority",
+   "w": [
+    "Prompt obedience to any order given",
+    "The result of effective punishment",
+    "Self-control under stress"
+   ]
+  },
+  {
+   "cat": "Discipline",
+   "src": "5-1",
+   "q": "By when must every candidate have read the OCSOP?",
+   "a": "By the end of week one, after which they sign a counseling statement acknowledging responsibility for it",
+   "w": [
+    "By the end of Phase I",
+    "Before reporting to the course",
+    "By the end of the first IDT period"
+   ]
+  },
+  {
+   "cat": "Discipline",
+   "src": "5-1",
+   "q": "How long is the signed OCSOP acknowledgment kept?",
+   "a": "A minimum of one year after the candidate graduates or is removed",
+   "w": [
+    "Six months",
+    "Two years",
+    "Until the end of the course"
+   ]
+  },
+  {
+   "cat": "Discipline",
+   "src": "5-3",
+   "q": "What are the four administrative corrective actions?",
+   "a": "Verbal reprimand, formal counseling, written assignment, and disciplinary physical training",
+   "w": [
+    "Verbal reprimand, extra duty, written assignment, and recycle",
+    "Counseling, demerits, extra duty, and dismissal",
+    "Spot report, counseling, retraining, and dismissal"
+   ]
+  },
+  {
+   "cat": "Discipline",
+   "src": "5-3",
+   "q": "What is the maximum length of a corrective essay?",
+   "a": "1000 words, with one duty day of preparation time per 1000-word essay",
+   "w": [
+    "500 words",
+    "2000 words",
+    "There is no set limit"
+   ]
+  },
+  {
+   "cat": "Discipline",
+   "src": "5-3",
+   "q": "What is the limit on corrective physical training?",
+   "a": "It will not exceed five repetitions, nor the individual's physical capability, and must be performed in the presence of the cadre",
+   "w": [
+    "Ten repetitions",
+    "Twenty repetitions",
+    "Whatever the cadre directs"
+   ]
+  },
+  {
+   "cat": "Discipline",
+   "src": "5-3",
+   "q": "What happens to a written assignment containing gross errors?",
+   "a": "It requires resubmission — all assignments are reviewed for grammar and punctuation",
+   "w": [
+    "It is graded as a failure",
+    "It is placed in the candidate record as is",
+    "The candidate receives a verbal reprimand"
+   ]
+  },
+  {
+   "cat": "Discipline",
+   "src": "5-2",
+   "q": "When is a professional Soldier off duty?",
+   "a": "Never — a professional Soldier is always a representative of the Army, in uniform or out, 24 hours a day",
+   "w": [
+    "When off post and in civilian clothes",
+    "Outside scheduled training",
+    "During authorized pass"
+   ]
+  },
+  {
+   "cat": "Discipline",
+   "src": "5-4",
+   "q": "What candidate conduct is prohibited as fraternization?",
+   "a": "Kissing, holding hands, inappropriate touching, close dancing, and occupying the same piece of furniture",
+   "w": [
+    "Any conversation off duty",
+    "Studying together after hours",
+    "Sharing a squad bay"
+   ]
+  },
+  {
+   "cat": "Discipline",
+   "src": "5-4",
+   "q": "What is the rule for barracks doors?",
+   "a": "Doors to barracks remain open at all times; candidates change in the latrine and closed door meetings are not authorized",
+   "w": [
+    "Doors may be closed when changing",
+    "Doors are closed after lights out",
+    "Doors stay open only during duty hours"
+   ]
+  },
+  {
+   "cat": "Discipline",
+   "src": "5-4",
+   "q": "May candidates of the opposite gender occupy the same fighting position?",
+   "a": "Yes, in a field environment",
+   "w": [
+    "No, under no circumstances",
+    "Only with cadre present",
+    "Only during daylight"
+   ]
+  },
+  {
+   "cat": "Discipline",
+   "src": "5-4",
+   "q": "What activities between candidates and cadre are prohibited?",
+   "a": "Sexual relationships, public displays of affection, close dancing, handholding, touching, kissing, sharing a POV, personal friendships, and drinking together at unofficial functions",
+   "w": [
+    "Only sexual relationships",
+    "Any conversation outside training",
+    "Sharing meals in the DFAC"
+   ]
+  },
+  {
+   "cat": "Discipline",
+   "src": "5-5",
+   "q": "What regulation governs wear and appearance of the uniform?",
+   "a": "AR 670-1",
+   "w": [
+    "AR 600-20",
+    "AR 350-1",
+    "TC 3-21.5"
+   ]
+  },
+  {
+   "cat": "Discipline",
+   "src": "5-5",
+   "q": "Are mustaches authorized for male candidates at OCS?",
+   "a": "No — they are not authorized due to the physically demanding environment and limited access to normal hygiene",
+   "w": [
+    "Yes, if neatly trimmed IAW AR 670-1",
+    "Yes, after Phase I",
+    "Only in garrison"
+   ]
+  },
+  {
+   "cat": "Discipline",
+   "src": "5-5",
+   "q": "What are the rules for wearing the APFU as a complete uniform?",
+   "a": "Sleeves down on the jacket, legs down on the pants, and the t-shirt tucked inside the trunks",
+   "w": [
+    "Sleeves may be rolled in hot weather",
+    "Legs may be cuffed for running",
+    "The t-shirt is worn outside the trunks"
+   ]
+  },
+  {
+   "cat": "Discipline",
+   "src": "5-5",
+   "q": "May candidates roll or cuff the APFU jacket sleeves?",
+   "a": "No — sleeves may not be rolled, pushed up or cuffed",
+   "w": [
+    "Yes, above 80 degrees",
+    "Yes, during physical training only",
+    "Only with cadre approval"
+   ]
+  },
+  {
+   "cat": "Discipline",
+   "src": "5-5",
+   "q": "What are the rules for spandex shorts under the APFU?",
+   "a": "Commercially purchased gray or black, ending above the knee or higher, plain with no logos or patterns — and they are not required",
+   "w": [
+    "Black only, and required",
+    "Any color, as long as it is not visible",
+    "Not authorized at OCS"
+   ]
+  },
+  {
+   "cat": "Discipline",
+   "src": "5-5",
+   "q": "What is the prescribed headgear for OCS?",
+   "a": "The Army Combat Helmet, worn with the chinstrap snug on the chin, unless stated otherwise",
+   "w": [
+    "The OCP patrol cap",
+    "The black fleece cap",
+    "Whatever the training schedule directs"
+   ]
+  },
+  {
+   "cat": "Discipline",
+   "src": "5-5",
+   "q": "What must a candidate always have in their possession?",
+   "a": "A soft cap",
+   "w": [
+    "A notebook and pen",
+    "The OCSOP",
+    "A canteen"
+   ]
+  },
+  {
+   "cat": "Discipline",
+   "src": "5-5",
+   "q": "How are excess straps on the FLC handled?",
+   "a": "Folded up toward the adjustment buckle in a 1 inch fold and secured with tape",
+   "w": [
+    "Cut off and the ends burned",
+    "Tucked under the vest",
+    "Left as issued"
+   ]
+  },
+  {
+   "cat": "Discipline",
+   "src": "5-5",
+   "q": "How are canteens worn and stored?",
+   "a": "Two on the pistol belt over the hip pockets, always with water in them when worn, and empty in the wall locker",
+   "w": [
+    "Two on the pistol belt, empty at all times",
+    "One on the belt, one in the ruck",
+    "Full at all times, including in the locker"
+   ]
+  },
+  {
+   "cat": "Discipline",
+   "src": "5-8",
+   "q": "Where are road guards positioned?",
+   "a": "25 meters behind and 25 meters ahead of the formation",
+   "w": [
+    "50 meters ahead and behind",
+    "10 meters ahead and behind",
+    "At the head of the formation only"
+   ]
+  },
+  {
+   "cat": "Discipline",
+   "src": "5-8",
+   "q": "What do road guards wear and carry during limited visibility?",
+   "a": "Highly visible reflective belts and clear lens flashlights",
+   "w": [
+    "Reflective vests and red lens flashlights",
+    "Reflective belts only",
+    "Chemlights and whistles"
+   ]
+  },
+  {
+   "cat": "Discipline",
+   "src": "5-8",
+   "q": "Who has the right of way over marching or running troops in formation?",
+   "a": "Only emergency vehicles",
+   "w": [
+    "All vehicular traffic",
+    "No one",
+    "Vehicles at marked intersections"
+   ]
+  },
+  {
+   "cat": "Discipline",
+   "src": "5-8",
+   "q": "How are foot columns conducted?",
+   "a": "On the right shoulder and off the roadway when possible; otherwise on the extreme right-hand side in columns of three",
+   "w": [
+    "On the left shoulder facing traffic",
+    "In columns of two on either side",
+    "In the center of the roadway"
+   ]
+  },
+  {
+   "cat": "Discipline",
+   "src": "5-11",
+   "q": "What is the policy on cell phones at OCS?",
+   "a": "Candidates are not authorized to have them; phones are turned in to the BN S1 or BN QA on Day 1 and locked in a cell phone cubby",
+   "w": [
+    "Phones may be kept but not used during training",
+    "Phones are allowed in the barracks only",
+    "Phones are turned in at the end of week one"
+   ]
+  },
+  {
+   "cat": "Discipline",
+   "src": "5-11",
+   "q": "When may candidates use their cell phones?",
+   "a": "At the discretion of the Course Manager or Company Commander at prescribed times, such as the completion of each phase",
+   "w": [
+    "Every evening after duty hours",
+    "On weekends only",
+    "Never, for the entire course"
+   ]
+  },
+  {
+   "cat": "Discipline",
+   "src": "5-9",
+   "q": "May candidates bring privately owned weapons to OCS?",
+   "a": "No",
+   "w": [
+    "Yes, if registered with the unit",
+    "Yes, if stored in the arms room",
+    "Only hunting weapons during season"
+   ]
+  },
+  {
+   "cat": "Discipline",
+   "src": "5-10",
+   "q": "What is the policy on fireworks?",
+   "a": "Introduction, possession and use of all fireworks are prohibited",
+   "w": [
+    "Permitted during authorized celebrations",
+    "Permitted off post",
+    "Permitted with cadre approval"
+   ]
+  },
+  {
+   "cat": "Discipline",
+   "src": "5-12",
+   "q": "What must a candidate on medication do?",
+   "a": "Inform their Platoon Trainer on Day 1 and have the medication validated by a military physician",
+   "w": [
+    "Store it with the cadre and request it as needed",
+    "Declare it at the end of week one",
+    "Nothing, prescriptions are a private matter"
+   ]
+  },
+  {
+   "cat": "Discipline",
+   "src": "5-13",
+   "q": "When may candidates do laundry?",
+   "a": "During the duty day, rotating laundry out of the machines at the first available time",
+   "w": [
+    "After duty hours only",
+    "On weekends only",
+    "Whenever the machines are free"
+   ]
+  },
+  {
+   "cat": "Discipline",
+   "src": "5-6",
+   "q": "What is the standard on language?",
+   "a": "Obscene, vulgar or profane language is prohibited — language that would clearly offend a reasonable person's sense of decency",
+   "w": [
+    "Profanity is permitted in the field",
+    "Profanity is permitted among peers",
+    "Only slurs are prohibited"
+   ]
+  },
+  {
+   "cat": "Discipline",
+   "src": "5-7",
+   "q": "What happens during the week one inventory?",
+   "a": "Unauthorized items are identified and stored in the company storage room for the course, and the candidate is counseled on them",
+   "w": [
+    "Unauthorized items are confiscated and destroyed",
+    "Unauthorized items are mailed home",
+    "Candidates self-report unauthorized items"
+   ]
+  },
+  {
+   "cat": "Discipline",
+   "src": "5-7",
+   "q": "What happens if unauthorized items are found after the inventory and storage?",
+   "a": "The candidate may be considered for recycle or relief from the course",
+   "w": [
+    "A verbal reprimand",
+    "The item is stored and the matter closed",
+    "A written assignment"
+   ]
+  },
+  {
+   "cat": "Safety",
+   "src": "E-3",
+   "q": "What does red medical alert tape indicate?",
+   "a": "A previous hot weather injury",
+   "w": [
+    "A previous cold weather injury",
+    "An allergic reaction history",
+    "Taking medication"
+   ]
+  },
+  {
+   "cat": "Safety",
+   "src": "E-3",
+   "q": "What does blue medical alert tape indicate?",
+   "a": "A previous cold weather injury",
+   "w": [
+    "A previous hot weather injury",
+    "An allergic reaction history",
+    "Taking medication"
+   ]
+  },
+  {
+   "cat": "Safety",
+   "src": "E-3",
+   "q": "What does white medical alert tape indicate?",
+   "a": "Taking any type of medication, or being under the supervision of a medical or mental health professional",
+   "w": [
+    "A previous hot weather injury",
+    "A previous cold weather injury",
+    "An allergic reaction history"
+   ]
+  },
+  {
+   "cat": "Safety",
+   "src": "E-3",
+   "q": "What does yellow medical alert tape indicate?",
+   "a": "An allergic reaction history, such as bees, ants or penicillin",
+   "w": [
+    "Taking medication",
+    "A previous cold weather injury",
+    "A previous hot weather injury"
+   ]
+  },
+  {
+   "cat": "Safety",
+   "src": "E-3",
+   "q": "If more than one medical alert condition applies, what does a candidate do?",
+   "a": "Use all the tapes that apply",
+   "w": [
+    "Use the tape for the most serious condition",
+    "Use white tape only",
+    "Report it to the Platoon Trainer instead"
+   ]
+  },
+  {
+   "cat": "Safety",
+   "src": "E-2",
+   "q": "What is the battle buddy program?",
+   "a": "Every candidate has a peer who looks out for their wellbeing and monitors them for signs of hot or cold weather injury, on and off duty",
+   "w": [
+    "A paired study arrangement for academics",
+    "A field-only partner for movement",
+    "An assigned squad member for accountability"
+   ]
+  },
+  {
+   "cat": "Safety",
+   "src": "E-2",
+   "q": "What is the first line of prevention and treatment other than self?",
+   "a": "The battle buddy",
+   "w": [
+    "The squad leader",
+    "The Platoon Trainer",
+    "The combat lifesaver"
+   ]
+  },
+  {
+   "cat": "Safety",
+   "src": "E-1",
+   "q": "What is the purpose of risk management?",
+   "a": "To identify risk and take reasonable measures to reduce or eliminate hazards",
+   "w": [
+    "To document hazards after an incident",
+    "To assign responsibility for safety violations",
+    "To meet AR 385-10 reporting requirements"
+   ]
+  },
+  {
+   "cat": "Dismissal",
+   "src": "7-2",
+   "q": "What are the grounds for dismissal from OCS?",
+   "a": "Honor code violations, academic failure, failure to progress, disciplinary reasons, failed leadership evaluations, lack of adaptability, lack of motivation, and misconduct",
+   "w": [
+    "Academic failure and misconduct only",
+    "Honor violations, academic failure, and lack of motivation",
+    "Failure to progress, misconduct, and medical disqualification"
+   ]
+  },
+  {
+   "cat": "Dismissal",
+   "src": "7-2",
+   "q": "How is academic failure defined?",
+   "a": "Failure to attain the required percentage on the academic exam or retest, including land navigation",
+   "w": [
+    "Failing any two exams",
+    "Failing a retest in Phase II only",
+    "Falling below an 80 percent average"
+   ]
+  },
+  {
+   "cat": "Dismissal",
+   "src": "7-2",
+   "q": "What happens on the first 'needs improvement' leadership evaluation?",
+   "a": "The candidate is given another opportunity in a leadership position before any dismissal recommendation",
+   "w": [
+    "The candidate is recommended for dismissal",
+    "The candidate is recycled",
+    "The evaluation is repeated immediately"
+   ]
+  },
+  {
+   "cat": "Dismissal",
+   "src": "7-2",
+   "q": "What leadership rating is required to graduate Phase II or Phase III?",
+   "a": "An E or an S — a candidate who does not achieve one will not graduate the phase and will be dismissed",
+   "w": [
+    "An S only",
+    "Any rating above N",
+    "There is no minimum rating"
+   ]
+  },
+  {
+   "cat": "Dismissal",
+   "src": "7-1",
+   "q": "If a candidate is recycled, where do they restart?",
+   "a": "At the beginning of the phase in which they were dismissed",
+   "w": [
+    "At the beginning of the course",
+    "At the point where they left off",
+    "At the beginning of the next phase"
+   ]
+  },
+  {
+   "cat": "Dismissal",
+   "src": "7-1",
+   "q": "What happens to the rank of a candidate who is dismissed or resigns?",
+   "a": "They are administratively reduced within one month to the rank held before enrolling, with their previous date of rank",
+   "w": [
+    "They retain the rank held at OCS",
+    "They are reduced one grade",
+    "Rank is determined by the home state"
+   ]
+  },
+  {
+   "cat": "Dismissal",
+   "src": "7-1",
+   "q": "Who determines whether a dismissed candidate is recycled?",
+   "a": "The home state",
+   "w": [
+    "The OCS Battalion Commander",
+    "The Company Commander",
+    "The Senior Platoon Trainer"
+   ]
+  },
+  {
+   "cat": "Dismissal",
+   "src": "7-3",
+   "q": "Who may remove a candidate from POI training?",
+   "a": "Only the Battalion Commander or the Training Officer, and only if the candidate is a significant training distracter or a safety hazard",
+   "w": [
+    "The Company Commander",
+    "The Platoon Trainer",
+    "The Senior Platoon Trainer"
+   ]
+  },
+  {
+   "cat": "Dismissal",
+   "src": "7-3",
+   "q": "Does a candidate pending dismissal keep attending training?",
+   "a": "Yes — candidates continue to attend all POI training until final disposition on dismissal, recycle or appeal",
+   "w": [
+    "No, they are removed immediately",
+    "Only academic training",
+    "Only at the commander's discretion"
+   ]
+  },
+  {
+   "cat": "Dismissal",
+   "src": "7-3",
+   "q": "If an appeal is decided in the candidate's favor, what is owed to them?",
+   "a": "All missed or make-up training, provided by the responsible OCS Commander",
+   "w": [
+    "A new leadership evaluation",
+    "A written apology in the record",
+    "Nothing further"
+   ]
+  },
+  {
+   "cat": "Dismissal",
+   "src": "7-4",
+   "q": "What must happen before a candidate can be recommended for dismissal or recycle?",
+   "a": "They must first be counseled in writing on a DA Form 4856 that they are in jeopardy and why, with the areas to improve and a time to complete corrective action",
+   "w": [
+    "A spot report must be filed",
+    "The Company Commander must interview them",
+    "Two failed evaluations must be recorded"
+   ]
+  },
+  {
+   "cat": "Dismissal",
+   "src": "7-4",
+   "q": "What does the second written counseling include?",
+   "a": "The recommendation for dismissal or recycle and an explanation of the candidate's appeal rights",
+   "w": [
+    "A final warning only",
+    "The Company Commander's decision",
+    "The End of Course Summary"
+   ]
+  },
+  {
+   "cat": "Dismissal",
+   "src": "7-5",
+   "q": "How does a candidate request resignation?",
+   "a": "In writing to the cadre chain of command, explaining why they request to resign",
+   "w": [
+    "Verbally to the Platoon Trainer",
+    "On a DA Form 4856",
+    "Through the home state"
+   ]
+  },
+  {
+   "cat": "Dismissal",
+   "src": "7-5",
+   "q": "Who is the approval authority for a resignation?",
+   "a": "The OCS or GS Battalion Commander",
+   "w": [
+    "The Company Commander",
+    "The Senior Platoon Trainer",
+    "The home state"
+   ]
+  },
+  {
+   "cat": "Dismissal",
+   "src": "7-5",
+   "q": "May a candidate resign in lieu of an academic or leadership dismissal?",
+   "a": "No — and a resignation submitted in lieu of dismissal is processed as a dismissal",
+   "w": [
+    "Yes, if submitted before the board",
+    "Yes, with the Battalion Commander's approval",
+    "Only for academic dismissal"
+   ]
+  },
+  {
+   "cat": "Dismissal",
+   "src": "7-5",
+   "q": "Can a candidate withdraw a resignation?",
+   "a": "Yes, if withdrawn before it is forwarded to the OCS or GS Battalion Commander",
+   "w": [
+    "No, it is final once submitted",
+    "Only with home state approval",
+    "Only within 24 hours"
+   ]
+  },
+  {
+   "cat": "Social",
+   "src": "G-1",
+   "q": "What is the military equivalent of formal dress?",
+   "a": "The blue mess uniform",
+   "w": [
+    "The class A or ASU uniform",
+    "The class B uniform",
+    "OCPs"
+   ]
+  },
+  {
+   "cat": "Social",
+   "src": "G-1",
+   "q": "What is the military equivalent of informal dress?",
+   "a": "The class A or ASU uniform",
+   "w": [
+    "The blue mess uniform",
+    "The class B uniform or OCP",
+    "Business suit"
+   ]
+  },
+  {
+   "cat": "Social",
+   "src": "G-1",
+   "q": "What is the military equivalent of casual dress?",
+   "a": "The class B uniform or OCP",
+   "w": [
+    "The class A or ASU uniform",
+    "The blue mess uniform",
+    "Civilian collared shirt and slacks"
+   ]
+  },
+  {
+   "cat": "Social",
+   "src": "G-3",
+   "q": "How does a candidate introduce themselves to superiors or personnel of unknown rank?",
+   "a": "As Officer Candidate, first name, last name",
+   "w": [
+    "As first name, last name",
+    "By last name only",
+    "As Candidate, last name"
+   ]
+  },
+  {
+   "cat": "Social",
+   "src": "G-3",
+   "q": "How does a candidate introduce themselves to peers?",
+   "a": "As first name, last name",
+   "w": [
+    "As Officer Candidate, first name, last name",
+    "By last name only",
+    "By rank and last name"
+   ]
+  },
+  {
+   "cat": "Social",
+   "src": "G-3",
+   "q": "What is the correct order of introduction?",
+   "a": "Introduce the junior to the senior, or the younger to the older",
+   "w": [
+    "Introduce the senior to the junior",
+    "Introduce the guest first in all cases",
+    "Alphabetically by last name"
+   ]
+  },
+  {
+   "cat": "Social",
+   "src": "G-8",
+   "q": "What are the rules for a receiving line?",
+   "a": "No food, drinks or cigarettes in the line; the lady always precedes the gentleman; give your name to the aide but do not shake their hand",
+   "w": [
+    "Shake the aide's hand and announce your own name",
+    "The senior member of a couple precedes the other",
+    "Drinks are permitted but not food"
+   ]
+  },
+  {
+   "cat": "Social",
+   "src": "G-8",
+   "q": "In a receiving line, who precedes whom in a dual military couple?",
+   "a": "The lady always precedes the gentleman, even if both are military",
+   "w": [
+    "The senior ranking member precedes",
+    "The gentleman precedes",
+    "They enter together"
+   ]
+  },
+  {
+   "cat": "Social",
+   "src": "G-7",
+   "q": "When may the ASU jacket come off at a social function?",
+   "a": "Once the formal portion of the evening is over",
+   "w": [
+    "At any time once seated",
+    "Only outdoors",
+    "It stays on for the whole event"
+   ]
+  },
+  {
+   "cat": "Social",
+   "src": "G-4",
+   "q": "What should be avoided in conversation at a social function?",
+   "a": "Controversial topics, vulgar language, slang, and excessive use of acronyms",
+   "w": [
+    "Any talk of work or the unit",
+    "Discussion of rank or assignments",
+    "Speaking to senior officers uninvited"
+   ]
+  },
+  {
+   "cat": "Uniform",
+   "src": "C-1",
+   "q": "Which regulation governs how candidates wear their uniforms?",
+   "a": "AR 670-1, except as noted in Appendix C — see chapters 1, 4 and 19-20",
+   "w": [
+    "AR 600-20",
+    "AR 350-1",
+    "TC 3-21.5"
+   ]
+  },
+  {
+   "cat": "Uniform",
+   "src": "C-2",
+   "q": "What is the duty uniform in garrison?",
+   "a": "The standard Army uniform worn with the patrol cap",
+   "w": [
+    "OCPs with the ACH",
+    "OCPs with the black fleece cap",
+    "The class B uniform"
+   ]
+  },
+  {
+   "cat": "Uniform",
+   "src": "C-2",
+   "q": "What two embroidered tapes must be on the uniform?",
+   "a": "A name tape and a US Army tape",
+   "w": [
+    "A name tape and a unit patch",
+    "A US Army tape and a rank insignia",
+    "A name tape and an OCS tab"
+   ]
+  },
+  {
+   "cat": "Uniform",
+   "src": "C-2",
+   "q": "How is the ascot worn?",
+   "a": "Crease centered, falling smoothly from the neck and tucked inside the OCP blouse, with the OCS patch left uncreased",
+   "w": [
+    "Crease centered and worn outside the blouse",
+    "Folded flat with the patch creased to the front",
+    "Loose at the neck, outside the blouse"
+   ]
+  },
+  {
+   "cat": "Uniform",
+   "src": "C-2",
+   "q": "How is the ascot neckband finished?",
+   "a": "Folded over twice, or as appropriate, to present a neat appearance",
+   "w": [
+    "Left flat and unfolded",
+    "Secured with tape",
+    "Folded once and pinned"
+   ]
+  },
+  {
+   "cat": "Uniform",
+   "src": "C-2",
+   "q": "Who decides whether ascots are worn?",
+   "a": "Each schoolhouse",
+   "w": [
+    "The Battalion Commander",
+    "The Platoon Trainer",
+    "AR 670-1"
+   ]
+  },
+  {
+   "cat": "Uniform",
+   "src": "C-2",
+   "q": "How many pairs of boots must a candidate maintain?",
+   "a": "Two pairs appropriate to the uniform",
+   "w": [
+    "One pair",
+    "Three pairs",
+    "Two pairs plus a spare set of laces"
+   ]
+  },
+  {
+   "cat": "Uniform",
+   "src": "C-2",
+   "q": "Where are identification tags worn?",
+   "a": "Around the neck at all times",
+   "w": [
+    "In the left breast pocket",
+    "On the boot laces in the field",
+    "With the ID card in the right breast pocket"
+   ]
+  },
+  {
+   "cat": "Uniform",
+   "src": "C-2",
+   "q": "Where is the military identification card carried?",
+   "a": "In the right breast pocket at all times",
+   "w": [
+    "In the left breast pocket",
+    "Around the neck with the ID tags",
+    "In the wallet"
+   ]
+  },
+  {
+   "cat": "Uniform",
+   "src": "C-3",
+   "q": "How far apart should the FLC vest panels sit on the front of the torso?",
+   "a": "Approximately one and a half inches apart",
+   "w": [
+    "Touching, with no gap",
+    "About three inches apart",
+    "About half an inch apart"
+   ]
+  },
+  {
+   "cat": "Uniform",
+   "src": "C-3",
+   "q": "How high should the FLC vest be positioned?",
+   "a": "The bottom of the vest no less than 2 inches above the wearer's hip bones",
+   "w": [
+    "Level with the hip bones",
+    "No less than 4 inches above the hip bones",
+    "As low as it will sit comfortably"
+   ]
+  },
+  {
+   "cat": "Uniform",
+   "src": "C-3",
+   "q": "How is the webbing on the back of the FLC adjusted?",
+   "a": "Equally, on the four metal buckles on the back of the vest",
+   "w": [
+    "Tightened on the top two buckles only",
+    "From the bottom buckles up",
+    "To the wearer's preference"
+   ]
+  },
+  {
+   "cat": "Uniform",
+   "src": "C-3",
+   "q": "How are excess FLC straps secured, per Appendix C?",
+   "a": "Rolled under toward the adjustment buckle in 1 inch rolls and secured with black plastic electrical tape",
+   "w": [
+    "Folded and secured with 100 mile an hour tape",
+    "Cut off and the ends sealed",
+    "Tucked inside the vest panels"
+   ]
+  },
+  {
+   "cat": "Uniform",
+   "src": "C-4",
+   "q": "Who gives the final word on the PRT uniform?",
+   "a": "Cadre — the appendix lists recommendations, but candidates refer to cadre guidance",
+   "w": [
+    "AR 670-1",
+    "The training schedule",
+    "The candidate chain of command"
+   ]
+  },
+  {
+   "cat": "Sensitive items",
+   "src": "H-1",
+   "q": "How are NVGs with a mount tied down?",
+   "a": "A square knot to the front of the monocular under the battery case, a second square knot to the rear, then a clove hitch with an overhand knot to the swing arm finished with a bowline to the helmet mount",
+   "w": [
+    "A single bowline to the helmet mount",
+    "Two clove hitches to the swing arm and a square knot to the mount",
+    "A square knot to the battery case and a bowline to the rucksack"
+   ]
+  },
+  {
+   "cat": "Sensitive items",
+   "src": "H-1",
+   "q": "How is the long free running end of the NVG tie-down secured?",
+   "a": "To the candidate's equipment with a bowline and an overhand knot",
+   "w": [
+    "To the helmet mount with a clove hitch",
+    "To the battery case with a square knot",
+    "It is taped down, not tied"
+   ]
+  },
+  {
+   "cat": "Sensitive items",
+   "src": "H-2",
+   "q": "How is the RT-1523E handset secured?",
+   "a": "With a square knot and two overhand knots, taped, then routed through the handset leaving excess for stretching and tied with an anchor bowline to the radio case handle, secured with an overhand knot",
+   "w": [
+    "With a clove hitch to the handle and taped",
+    "With a bowline through the handset and a square knot to the case",
+    "With two half hitches taped to the handset"
+   ]
+  },
+  {
+   "cat": "Sensitive items",
+   "src": "H-2",
+   "q": "What knot is used for all tie-downs on antennas, batteries and the handset?",
+   "a": "A clove hitch, taped",
+   "w": [
+    "An anchor bowline",
+    "A square knot",
+    "A half hitch with an overhand knot"
+   ]
+  },
+  {
+   "cat": "Sensitive items",
+   "src": "H-2",
+   "q": "What knot is used for all tie-downs to the radio itself?",
+   "a": "An end of line bowline secured with an overhand knot",
+   "w": [
+    "A clove hitch, taped",
+    "A square knot with two overhand knots",
+    "A slip knot"
+   ]
+  },
+  {
+   "cat": "Sensitive items",
+   "src": "H-2",
+   "q": "How is the radio tied to the rucksack or assault pack?",
+   "a": "With an end of line bowline secured with an overhand knot",
+   "w": [
+    "With a clove hitch and tape",
+    "With a square knot",
+    "With a double half hitch"
+   ]
+  },
+  {
+   "cat": "Sensitive items",
+   "src": "H-2",
+   "q": "How is the RT-1523E antenna secured?",
+   "a": "A clove hitch on the top section and tape, then the same piece clove hitched to the antenna base, then secured to the radio case handle with an anchor bowline and an overhand knot",
+   "w": [
+    "A bowline at the tip and a square knot at the base",
+    "Taped at both ends with no knots",
+    "A single clove hitch at the base only"
+   ]
   }
  ],
  "plan": [
@@ -3615,6 +4902,94 @@
       },
       {
        "t": "Do not mark directly on your gear, except the entrenching tool and the laundry bag"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "contraband",
+   "title": "Leave at home — unauthorized items",
+   "src": "Appendix F",
+   "kind": "standard",
+   "note": "Tick each one you have confirmed is NOT coming with you. The list is not all-inclusive; anything else is cadre discretion, so ask your Platoon Trainer. After the week one inventory you are held accountable, and a violation can mean recycle or relief.",
+   "groups": [
+    {
+     "name": "Contraband",
+     "items": [
+      {
+       "t": "Tobacco products"
+      },
+      {
+       "t": "Alcohol"
+      },
+      {
+       "t": "Supplements, vitamins, electrolyte or dehydration powders and liquids",
+       "n": "Anything taken to enhance performance"
+      },
+      {
+       "t": "Over-the-counter medication or supplements",
+       "n": "Same reason — these can do real harm under course conditions"
+      },
+      {
+       "t": "Medications not prescribed by a physician"
+      },
+      {
+       "t": "Icy Hot or any other muscle rub"
+      },
+      {
+       "t": "Contact lenses"
+      },
+      {
+       "t": "Heat tabs"
+      },
+      {
+       "t": "Cosmetics"
+      },
+      {
+       "t": "Hair nets and curlers"
+      },
+      {
+       "t": "Perfumes and colognes"
+      },
+      {
+       "t": "Body sprays"
+      },
+      {
+       "t": "Any scented lotion",
+       "n": "Non-scented is fine"
+      },
+      {
+       "t": "GPS devices, including watches"
+      },
+      {
+       "t": "Civilian clothes",
+       "n": "One set authorized, for travel to and from OCS only"
+      },
+      {
+       "t": "Magazines and newspapers"
+      },
+      {
+       "t": "Bayonets, fixed-blade knives, or knives over 3 inches"
+      },
+      {
+       "t": "Handheld electronic devices",
+       "n": "Game players, organizers and the like"
+      },
+      {
+       "t": "Adult material of any kind"
+      },
+      {
+       "t": "Cell phone",
+       "n": "Not on this list, but turned in to BN S1/QA on Day 1 and locked away (5-11)"
+      },
+      {
+       "t": "Privately owned weapons",
+       "n": "Not on this list, but prohibited outright (5-9)"
+      },
+      {
+       "t": "Fireworks",
+       "n": "Not on this list, but prohibited outright (5-10)"
       }
      ]
     }
